@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.5",
+  "key": "account-card",
+  "name": "Account card",
+  "outputType": "card",
+  "binding": {
+    "mode": "bound",
+    "table": "account",
+    "scope": "record"
+  },
+  "category": "record-card",
+  "starterVersion": 1,
+  "versions": [
+    {
+      "version": 1,
+      "status": "draft",
+      "body": "body.liquid",
+      "layout": "layout.json",
+      "query": "query.json",
+      "schema": "schema.json",
+      "sampleData": "sample-data.json",
+      "batchLayout": "perRecord",
+      "locale": {
+        "kind": "caller"
+      },
+      "timeZone": {
+        "kind": "caller"
+      },
+      "engine": {
+        "typst": "0.15.1",
+        "brc": "1.2.0"
+      }
+    }
+  ]
+}

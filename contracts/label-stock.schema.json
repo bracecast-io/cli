@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bracecast.io/schemas/label-stock/1.0.json",
+  "title": "LabelStock",
+  "description": "A label sheet: page, margins, grid and cell size in millimetres. Gallery files under gallery/label-stocks/ and the Label Stock table use this shape; render requests carry the geometry part as layout.labelStock.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "key",
+    "name",
+    "source",
+    "pageWidth",
+    "pageHeight",
+    "marginTop",
+    "marginLeft",
+    "columns",
+    "rows",
+    "cellWidth",
+    "cellHeight",
+    "gapX",
+    "gapY"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\.\\d+$",
+      "description": "Contract version, major.minor."
+    },
+    "key": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,99}$",
+      "description": "Stable key, for example avery-5160. Referenced by template packages as labelStock."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Display name, for example Avery 5160 (Letter, 30 per sheet)."
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "description": "Where the measurements come from: the manufacturer's published template or specification URL."
+    },
+    "pageWidth": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Page width, mm."
+    },
+    "pageHeight": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Page height, mm."
+    },
+    "marginTop": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Top margin, mm."
+    },
+    "marginLeft": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Left margin, mm."
+    },
+    "columns": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Cells across."
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Cells down."
+    },
+    "cellWidth": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Cell width, mm."
+    },
+    "cellHeight": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Cell height, mm."
+    },
+    "gapX": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Horizontal gap between cells, mm."
+    },
+    "gapY": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Vertical gap between cells, mm."
+    }
+  }
+}

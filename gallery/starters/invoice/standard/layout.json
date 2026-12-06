@@ -1,0 +1,198 @@
+{
+  "schemaVersion": "2.0",
+  "bodyHash": "ad721709138f87f2663d0d40df129ec6dfd65e56bef0de974e880cb02ab66edc",
+  "page": {},
+  "translations": {
+    "fr": {
+      "Invoice": "Facture",
+      "Invoice number": "N° de facture",
+      "Due": "Échéance",
+      "Bill to": "Facturer à",
+      "Product": "Produit",
+      "Qty": "Qté",
+      "Unit price": "Prix unitaire",
+      "Discount": "Remise",
+      "Amount": "Montant",
+      "Tax": "Taxe"
+    }
+  },
+  "blocks": [
+    {
+      "id": "header",
+      "kind": "header",
+      "title": [
+        {
+          "text": "Invoice"
+        }
+      ],
+      "meta": [
+        {
+          "label": "Invoice number",
+          "field": "invoicenumber"
+        },
+        {
+          "label": "Date",
+          "field": "createdon",
+          "format": "date"
+        },
+        {
+          "label": "Due",
+          "field": "duedate"
+        }
+      ]
+    },
+    {
+      "id": "parties",
+      "kind": "parties",
+      "parties": [
+        {
+          "title": "Bill to",
+          "field": "customer"
+        }
+      ]
+    },
+    {
+      "id": "line-values",
+      "kind": "typst",
+      "source": "// Catalog products show their name; write-in lines their description. Amount is the line after\n// every discount (manual and volume) and before tax: Dataverse's extendedamount less the line's tax,\n// which the totals show separately. Discount is what the line's discounts took off its base amount.\n// The lines replace data.lines, so the table below shows item, off and net like any other column.\n#let money0(v) = brc.default(v, 0)\n#let data = data + (lines: brc.default(brc.field(data, \"lines\"), ()).map(r => {\n  let net = money0(r.extendedamount) - money0(r.tax)\n  r + (\n    item: brc.default(brc.field(r, \"product.name\"), r.productdescription),\n    net: brc.money(net, currency: r.extendedamount_currency),\n    off: brc.money(money0(r.baseamount) - net, currency: r.extendedamount_currency),\n  )\n}))"
+    },
+    {
+      "id": "lines",
+      "kind": "table",
+      "list": "lines",
+      "columns": [
+        {
+          "width": "1fr"
+        },
+        {
+          "align": "right"
+        },
+        {
+          "align": "right"
+        },
+        {
+          "align": "right"
+        },
+        {
+          "align": "right"
+        },
+        {
+          "align": "right"
+        }
+      ],
+      "head": [
+        [
+          {
+            "content": [
+              {
+                "text": "Product",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "Qty",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "Unit price",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "Discount",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "Tax",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "Amount",
+                "bold": true
+              }
+            ]
+          }
+        ]
+      ],
+      "rows": [
+        [
+          {
+            "content": [
+              {
+                "field": "item"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "field": "quantity"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "field": "priceperunit"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "field": "off"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "field": "tax"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "field": "net"
+              }
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "id": "totals",
+      "kind": "typst",
+      "source": "// The subtotal already nets line discounts, so Discounts is only the invoice-level one: the subtotal less\n// Dataverse's pre-freight amount. It and freight show only when they aren't zero.\n#let off = brc.default(data.totallineitemamount, 0) - brc.default(data.totalamountlessfreight, brc.default(data.totallineitemamount, 0))\n#let t = if theme.lang == \"fr\" {\n  (discounts: \"Remises\", taxes: \"Taxes\", freight: \"Transport\", reference: \"Référence de paiement\")\n} else {\n  (discounts: \"Discounts\", taxes: \"Taxes\", freight: \"Freight\", reference: \"Payment reference\")\n}\n#v(8pt)\n#grid(\n  columns: (1fr, auto),\n  align: (left + bottom, right),\n  brc.when(data.invoicenumber, stack(\n    spacing: 4pt,\n    brc.barcode(data.invoicenumber, height: 1cm),\n    text(size: 8pt, fill: theme.muted, t.reference),\n  )),\n  brc.totals(\n    (\n      (auto, data.totallineitemamount_label),\n      (t.discounts, if off != 0 { brc.money(off, currency: data.totalamount_currency) }),\n      (t.taxes, data.totaltax_label),\n      (t.freight, if data.freightamount != none and data.freightamount != 0 { data.freightamount_label }),\n    ),\n    total: (auto, data.totalamount_label),\n    width: 7cm,\n  ),\n)"
+    },
+    {
+      "id": "notes",
+      "kind": "notes",
+      "field": "description",
+      "title": [
+        {
+          "text": "Notes"
+        }
+      ]
+    }
+  ]
+}

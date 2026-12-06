@@ -1,0 +1,38 @@
+{
+  "binding": {
+    "mode": "bound",
+    "table": "incident"
+  },
+  "category": "notification-email",
+  "description": "Email acknowledging a new support case: the case number to quote, its title and priority, who has it and what the customer told you, in English or French.",
+  "key": "case-received",
+  "name": "Case received",
+  "outputType": "email",
+  "schemaVersion": "1.3",
+  "starterVersion": 1,
+  "versions": [
+    {
+      "batchLayout": "perRecord",
+      "body": "body.liquid",
+      "engine": {
+        "brc": "1.2.0",
+        "typst": "0.15.1"
+      },
+      "layout": "layout.json",
+      "locale": {
+        "kind": "fixed",
+        "value": "en-US"
+      },
+      "query": "query.json",
+      "sampleData": "sample-data.json",
+      "schema": "schema.json",
+      "status": "draft",
+      "subject": "subject.liquid",
+      "timeZone": {
+        "kind": "fixed",
+        "value": "America/Toronto"
+      },
+      "version": 1
+    }
+  ]
+}

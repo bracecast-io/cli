@@ -1,0 +1,28 @@
+{
+  "released": [],
+  "current": {
+    "query-definition": "1.3",
+    "template-package": "1.6",
+    "render-request": "1.6",
+    "render-response": "1.4",
+    "ai-composer": "1.2",
+    "entitlements": "1.4",
+    "usage-event": "1.3",
+    "label-stock": "1.0",
+    "merge-request": "1.0",
+    "validate-request": "1.3",
+    "preview-response": "1.2",
+    "layout": "2.7",
+    "gallery-index": "1.1",
+    "gallery-package": "1.2",
+    "gallery-result": "1.0",
+    "import-result": "1.0",
+    "early-access-request": "1.0",
+    "support-bundle": "1.0",
+    "public-render-request": "1.0",
+    "nfr-application": "1.0",
+    "sandbox-session": "1.0",
+    "assistant-message": "1.1",
+    "assistant-lead": "1.0"
+  }
+}

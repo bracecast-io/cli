@@ -1,0 +1,69 @@
+{
+  "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=quote&id=00000000-0000-4000-8000-000000000050",
+  "quotenumber": "QUO-01042-B7K2",
+  "name": "Support renewal 2027",
+  "createdon": "2026-10-20T14:00:00Z",
+  "effectivefrom": "2026-10-20T04:00:00Z",
+  "effectiveto": "2026-11-20T05:00:00Z",
+  "totallineitemamount": 14600.0,
+  "totallineitemamount_currency": "CAD",
+  "totalamountlessfreight": 14200.0,
+  "totalamountlessfreight_currency": "CAD",
+  "totaltax": 1820.0,
+  "totaltax_currency": "CAD",
+  "freightamount": 150.0,
+  "freightamount_currency": "CAD",
+  "totalamount": 16170.0,
+  "totalamount_currency": "CAD",
+  "description": "Prices are valid until the date shown. Payment is due within 30 days of the invoice.",
+  "customer": {
+    "id": "00000000-0000-4000-8000-000000000020",
+    "name": "Contoso Pharmaceuticals",
+    "type": "account",
+    "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=account&id=00000000-0000-4000-8000-000000000020",
+    "address1_line1": "100 King Street West",
+    "address1_city": "Toronto",
+    "address1_stateorprovince": "ON",
+    "address1_postalcode": "M5X 1A9",
+    "address1_country": "Canada"
+  },
+  "lines": [
+    {
+      "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=quotedetail&id=00000000-0000-4000-8000-000000000060",
+      "productdescription": null,
+      "quantity": 1.0,
+      "priceperunit": 12000.0,
+      "priceperunit_currency": "CAD",
+      "baseamount": 12000.0,
+      "baseamount_currency": "CAD",
+      "manualdiscountamount": 600.0,
+      "manualdiscountamount_currency": "CAD",
+      "tax": 1482.0,
+      "tax_currency": "CAD",
+      "extendedamount": 12882.0,
+      "extendedamount_currency": "CAD",
+      "product": {
+        "id": "00000000-0000-4000-8000-000000000040",
+        "name": "Annual support plan",
+        "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=product&id=00000000-0000-4000-8000-000000000040",
+        "productnumber": "SUP-12"
+      }
+    },
+    {
+      "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=quotedetail&id=00000000-0000-4000-8000-000000000061",
+      "productdescription": "Onboarding workshop (half day)",
+      "quantity": 2.0,
+      "priceperunit": 1600.0,
+      "priceperunit_currency": "CAD",
+      "baseamount": 3200.0,
+      "baseamount_currency": "CAD",
+      "manualdiscountamount": 0.0,
+      "manualdiscountamount_currency": "CAD",
+      "tax": 338.0,
+      "tax_currency": "CAD",
+      "extendedamount": 3538.0,
+      "extendedamount_currency": "CAD",
+      "product": null
+    }
+  ]
+}

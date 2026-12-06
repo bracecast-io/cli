@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.1",
+  "root": {
+    "table": "incident",
+    "columns": [
+      {
+        "name": "ticketnumber"
+      },
+      {
+        "name": "title"
+      },
+      {
+        "name": "description"
+      },
+      {
+        "name": "prioritycode"
+      },
+      {
+        "name": "statuscode"
+      },
+      {
+        "name": "createdon"
+      },
+      {
+        "name": "modifiedon"
+      }
+    ],
+    "lookups": [
+      {
+        "alias": "customer",
+        "column": "customerid",
+        "table": "account",
+        "columns": [
+          {
+            "name": "name"
+          }
+        ]
+      },
+      {
+        "alias": "customer",
+        "column": "customerid",
+        "table": "contact",
+        "columns": [
+          {
+            "name": "fullname"
+          }
+        ]
+      },
+      {
+        "alias": "owner",
+        "column": "ownerid",
+        "table": "systemuser",
+        "columns": [
+          {
+            "name": "fullname"
+          }
+        ]
+      },
+      {
+        "alias": "owner",
+        "column": "ownerid",
+        "table": "team",
+        "columns": [
+          {
+            "name": "name"
+          }
+        ]
+      }
+    ]
+  }
+}

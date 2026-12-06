@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contact",
+  "type": "object",
+  "required": [
+    "records"
+  ],
+  "properties": {
+    "records": {
+      "type": "array",
+      "items": {
+        "title": "Contact",
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Link to the record in the app"
+          },
+          "fullname": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Full Name"
+          },
+          "jobtitle": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Job Title"
+          },
+          "emailaddress1": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Email"
+          },
+          "telephone1": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Business Phone"
+          },
+          "address1_city": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Address 1: City"
+          }
+        }
+      }
+    }
+  }
+}

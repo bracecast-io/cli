@@ -1,0 +1,9 @@
+{
+  "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=contact&id=00000000-0000-4000-8000-000000000010",
+  "fullname": "Morgan Lee",
+  "address1_line1": "100 King Street West",
+  "address1_city": "Toronto",
+  "address1_stateorprovince": "ON",
+  "address1_postalcode": "M5X 1A9",
+  "address1_country": "Canada"
+}

@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.1",
+  "root": {
+    "table": "incident",
+    "columns": [
+      {
+        "name": "ticketnumber"
+      },
+      {
+        "name": "title"
+      },
+      {
+        "name": "description"
+      },
+      {
+        "name": "prioritycode"
+      },
+      {
+        "name": "statuscode"
+      },
+      {
+        "name": "createdon"
+      }
+    ],
+    "lookups": [
+      {
+        "alias": "customer",
+        "column": "customerid",
+        "table": "account",
+        "columns": [
+          {
+            "name": "name"
+          }
+        ]
+      },
+      {
+        "alias": "customer",
+        "column": "customerid",
+        "table": "contact",
+        "columns": [
+          {
+            "name": "fullname"
+          }
+        ]
+      }
+    ],
+    "lists": [
+      {
+        "alias": "emails",
+        "table": "email",
+        "parentColumn": "regardingobjectid",
+        "relationship": "Incident_Emails",
+        "top": 50,
+        "columns": [
+          {
+            "name": "subject"
+          },
+          {
+            "name": "description"
+          },
+          {
+            "name": "directioncode"
+          },
+          {
+            "name": "createdon"
+          }
+        ],
+        "orderBy": [
+          {
+            "column": "createdon",
+            "descending": true
+          }
+        ]
+      }
+    ]
+  }
+}

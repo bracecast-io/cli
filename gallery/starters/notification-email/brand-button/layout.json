@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "2.3",
+  "bodyHash": "3e26a292430eb0af663fc04cb4863d65c4facc6fe92041261d0f5ec14b18bef2",
+  "page": {},
+  "email": {},
+  "blocks": [
+    {
+      "id": "button",
+      "kind": "button",
+      "fill": "#1F5F8B",
+      "content": [
+        {
+          "expr": "label"
+        }
+      ],
+      "url": [
+        {
+          "expr": "url"
+        }
+      ]
+    }
+  ]
+}

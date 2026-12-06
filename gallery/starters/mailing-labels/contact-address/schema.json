@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contact",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Link to the record in the app"
+    },
+    "fullname": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Full Name"
+    },
+    "address1_line1": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Address 1: Street 1"
+    },
+    "address1_city": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Address 1: City"
+    },
+    "address1_stateorprovince": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Address 1: State/Province"
+    },
+    "address1_postalcode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Address 1: ZIP/Postal Code"
+    },
+    "address1_country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Address 1: Country/Region"
+    }
+  }
+}

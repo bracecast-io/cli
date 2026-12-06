@@ -1,0 +1,28 @@
+{
+  "records": [
+    {
+      "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=contact&id=00000000-0000-4000-8000-000000000012",
+      "fullname": "Alex Chen",
+      "jobtitle": "Office Manager",
+      "emailaddress1": "alex.chen@example.com",
+      "telephone1": "+1 555 0102",
+      "address1_city": "Vancouver"
+    },
+    {
+      "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=contact&id=00000000-0000-4000-8000-000000000010",
+      "fullname": "Morgan Lee",
+      "jobtitle": "Operations Director",
+      "emailaddress1": "morgan.lee@example.com",
+      "telephone1": "+1 555 0100",
+      "address1_city": "Toronto"
+    },
+    {
+      "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=contact&id=00000000-0000-4000-8000-000000000011",
+      "fullname": "Sam Rivera",
+      "jobtitle": "Buyer",
+      "emailaddress1": "sam.rivera@example.com",
+      "telephone1": "+1 555 0101",
+      "address1_city": "Montréal"
+    }
+  ]
+}

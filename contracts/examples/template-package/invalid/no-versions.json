@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "1.0",
+  "key": "invoice-standard",
+  "name": "Standard invoice",
+  "description": "One-page invoice with line items and totals.",
+  "outputType": "pdf",
+  "binding": {
+    "mode": "bound",
+    "table": "invoice"
+  },
+  "category": "invoice",
+  "versions": [],
+  "components": [
+    {
+      "key": "terms",
+      "type": "typst",
+      "file": "components/terms.typ"
+    }
+  ],
+  "assets": [
+    {
+      "key": "logo",
+      "file": "assets/logo.png",
+      "contentType": "image/png"
+    }
+  ]
+}

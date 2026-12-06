@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.2",
+  "key": "invoice-standard",
+  "name": "Standard invoice",
+  "description": "One-page invoice with line items and totals.",
+  "outputType": "pdf",
+  "binding": {
+    "mode": "bound",
+    "table": "invoice"
+  },
+  "category": "invoice",
+  "versions": [
+    {
+      "version": 1,
+      "status": "published",
+      "effectiveFrom": "2026-11-01T00:00:00Z",
+      "body": "body.typ",
+      "query": "query.json",
+      "schema": "schema.json",
+      "sampleData": "sample-data.json",
+      "batchLayout": "perRecord",
+      "locale": {
+        "kind": "field",
+        "value": "customer.preferredlanguage"
+      },
+      "timeZone": {
+        "kind": "fixed",
+        "value": "America/Toronto"
+      },
+      "engine": {
+        "typst": "0.15.1",
+        "brc": "1.1.0"
+      },
+      "layout": "layout.json"
+    }
+  ],
+  "components": [
+    {
+      "key": "terms",
+      "type": "typst",
+      "file": "components/terms.typ"
+    }
+  ],
+  "assets": [
+    {
+      "key": "logo",
+      "file": "assets/logo.png",
+      "contentType": "image/png"
+    }
+  ]
+}

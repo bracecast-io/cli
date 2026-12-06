@@ -1,0 +1,565 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bracecast.io/schemas/query-definition/1.3.json",
+  "title": "QueryDefinition",
+  "description": "Tree of tables, lookups and related lists that the query engine compiles to FetchXML, one query per tree level.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "root"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\.\\d+$",
+      "description": "Contract version, major.minor. The renderer and plugin accept any 1.x. See versions.json."
+    },
+    "root": {
+      "$ref": "#/$defs/rootNode",
+      "description": "Top level of the tree: the template's bound table."
+    },
+    "parameters": {
+      "type": "array",
+      "description": "Run-time values the caller passes when a document is generated (the Parameters input of brc_Render), such as a portal base URL. Each one appears in the data as data.parameters.<name>, a string, with its sample when the caller leaves it out. Declaring them lets the editor offer them in completions and Visual mode. Added in 1.2.",
+      "items": {
+        "$ref": "#/$defs/parameter"
+      }
+    }
+  },
+  "$defs": {
+    "rootNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "The bound table. Its rows are the records passed to the template.",
+      "required": [
+        "table",
+        "columns"
+      ],
+      "properties": {
+        "table": {
+          "$ref": "#/$defs/logicalName",
+          "description": "Dataverse logical name of the bound table, for example invoice."
+        },
+        "columns": {
+          "type": "array",
+          "description": "Columns to read from this table.",
+          "items": {
+            "$ref": "#/$defs/column"
+          }
+        },
+        "filter": {
+          "$ref": "#/$defs/filter",
+          "description": "Extra filter applied on top of the record IDs or view passed by the caller."
+        },
+        "orderBy": {
+          "type": "array",
+          "description": "Sort order for multi-record renders.",
+          "items": {
+            "$ref": "#/$defs/order"
+          }
+        },
+        "lookups": {
+          "type": "array",
+          "description": "Many-to-one relationships to expand as nested objects.",
+          "items": {
+            "$ref": "#/$defs/relatedLookup"
+          }
+        },
+        "lists": {
+          "type": "array",
+          "description": "One-to-many relationships to expand as nested arrays.",
+          "items": {
+            "$ref": "#/$defs/relatedList"
+          }
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000,
+          "description": "Maximum root records for a multi-record render. Defaults to 5000, the render request's record limit. Added in 1.1.",
+          "default": 5000
+        },
+        "apis": {
+          "type": "array",
+          "description": "Dataverse Custom APIs bound to the root table (customapi binding type Entity). Each runs once per root record as the calling user, with Target set to the record, and its response properties become an object under its alias. Root only. Added in 1.3.",
+          "items": {
+            "$ref": "#/$defs/customApi"
+          }
+        }
+      }
+    },
+    "relatedLookup": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A many-to-one relationship, emitted in the data as a nested object under alias. For a polymorphic lookup (customer, owner, regarding), add one node per target table with the same alias and column; the record's actual target is filled and the object carries a type property with its table logical name.",
+      "required": [
+        "alias",
+        "column",
+        "table",
+        "columns"
+      ],
+      "properties": {
+        "alias": {
+          "$ref": "#/$defs/alias",
+          "description": "Property name of the nested object in the data JSON."
+        },
+        "column": {
+          "$ref": "#/$defs/logicalName",
+          "description": "Lookup column on the parent table, for example customerid."
+        },
+        "table": {
+          "$ref": "#/$defs/logicalName",
+          "description": "Logical name of the related table, for example account."
+        },
+        "columns": {
+          "type": "array",
+          "description": "Columns to read from the related table.",
+          "items": {
+            "$ref": "#/$defs/column"
+          }
+        },
+        "lookups": {
+          "type": "array",
+          "description": "Nested many-to-one relationships.",
+          "items": {
+            "$ref": "#/$defs/relatedLookup"
+          }
+        },
+        "lists": {
+          "type": "array",
+          "description": "Nested one-to-many relationships.",
+          "items": {
+            "$ref": "#/$defs/relatedList"
+          }
+        }
+      }
+    },
+    "relatedList": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A one-to-many relationship, emitted in the data as an array under alias. Batched by parent IDs, one query per level.",
+      "required": [
+        "alias",
+        "table",
+        "parentColumn",
+        "columns",
+        "top"
+      ],
+      "properties": {
+        "alias": {
+          "$ref": "#/$defs/alias",
+          "description": "Property name of the array in the data JSON."
+        },
+        "table": {
+          "$ref": "#/$defs/logicalName",
+          "description": "Logical name of the child table, for example invoicedetail."
+        },
+        "parentColumn": {
+          "$ref": "#/$defs/logicalName",
+          "description": "Lookup column on the child table that points at the parent, for example invoiceid."
+        },
+        "columns": {
+          "type": "array",
+          "description": "Columns to read from the child table.",
+          "items": {
+            "$ref": "#/$defs/column"
+          }
+        },
+        "filter": {
+          "$ref": "#/$defs/filter",
+          "description": "Filter applied to the child rows."
+        },
+        "orderBy": {
+          "type": "array",
+          "description": "Sort order of the child rows.",
+          "items": {
+            "$ref": "#/$defs/order"
+          }
+        },
+        "top": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5000,
+          "description": "Maximum child rows per parent. Required so every list query has a row cap."
+        },
+        "lookups": {
+          "type": "array",
+          "description": "Many-to-one relationships on the child table.",
+          "items": {
+            "$ref": "#/$defs/relatedLookup"
+          }
+        },
+        "lists": {
+          "type": "array",
+          "description": "Nested one-to-many relationships.",
+          "items": {
+            "$ref": "#/$defs/relatedList"
+          }
+        },
+        "relationship": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,99}$",
+          "description": "Schema name of the one-to-many relationship, for example contact_customer_accounts. Informational; the compiler joins on parentColumn. Added in 1.1."
+        },
+        "intersect": {
+          "$ref": "#/$defs/intersect",
+          "description": "Reserved for many-to-many lists. Not compiled in 1.x: the query engine rejects a list that sets it. Added in 1.1."
+        }
+      }
+    },
+    "column": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One column to read.",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/logicalName",
+          "description": "Column logical name."
+        },
+        "alias": {
+          "$ref": "#/$defs/alias",
+          "description": "Property name in the data JSON. Defaults to the logical name."
+        },
+        "label": {
+          "type": "boolean",
+          "default": true,
+          "description": "Emit a formatted <name>_label sibling for money, date, number, option set, boolean and lookup values."
+        },
+        "asset": {
+          "$ref": "#/$defs/assetSelection",
+          "description": "Treat the column as an asset: the plugin fetches its bytes and the data holds an asset reference."
+        }
+      }
+    },
+    "assetSelection": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How an image, file or note attachment is fetched as a render asset.",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "image",
+            "entityImage",
+            "file",
+            "note"
+          ],
+          "description": "Source of the bytes: image column, entity image, file column or note attachment."
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "thumbnail",
+            "full"
+          ],
+          "default": "full",
+          "description": "Image size to fetch. Ignored for files and notes."
+        },
+        "nameFilter": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "For notes: wildcard on the attachment file name, for example *.png."
+        }
+      }
+    },
+    "filter": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A group of conditions joined by and/or. Groups nest.",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "and",
+            "or"
+          ],
+          "description": "How the conditions and nested groups combine."
+        },
+        "conditions": {
+          "type": "array",
+          "description": "Conditions in this group.",
+          "items": {
+            "$ref": "#/$defs/condition"
+          }
+        },
+        "filters": {
+          "type": "array",
+          "description": "Nested groups.",
+          "items": {
+            "$ref": "#/$defs/filter"
+          }
+        }
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One FetchXML condition. Values are always encoded by the compiler.",
+      "required": [
+        "column",
+        "operator"
+      ],
+      "properties": {
+        "column": {
+          "$ref": "#/$defs/logicalName",
+          "description": "Column logical name."
+        },
+        "operator": {
+          "type": "string",
+          "enum": [
+            "eq",
+            "ne",
+            "gt",
+            "ge",
+            "lt",
+            "le",
+            "like",
+            "not-like",
+            "begins-with",
+            "ends-with",
+            "in",
+            "not-in",
+            "null",
+            "not-null",
+            "on",
+            "on-or-after",
+            "on-or-before",
+            "last-x-days",
+            "next-x-days",
+            "this-month",
+            "this-year",
+            "eq-userid",
+            "eq-businessid"
+          ],
+          "description": "FetchXML operator."
+        },
+        "values": {
+          "type": "array",
+          "description": "Operand values as strings. Empty for operators like null; several for in and not-in.",
+          "items": {
+            "type": "string",
+            "maxLength": 4000
+          }
+        }
+      }
+    },
+    "order": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One sort key.",
+      "required": [
+        "column"
+      ],
+      "properties": {
+        "column": {
+          "$ref": "#/$defs/logicalName",
+          "description": "Column logical name."
+        },
+        "descending": {
+          "type": "boolean",
+          "default": false,
+          "description": "Sort descending."
+        }
+      }
+    },
+    "logicalName": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,99}$",
+      "description": "Dataverse logical name."
+    },
+    "alias": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+      "description": "Property name in the data JSON. url is reserved on every node (the record's link) and parameters on the root, so a column with either logical name needs another alias. The plug-in refuses a query that uses them."
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name"
+      ],
+      "description": "One run-time value. Added in 1.2.",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/alias",
+          "description": "Property name under data.parameters."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "What the value is for, shown in the editor."
+        },
+        "sample": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Used in previews, and when the caller doesn't pass the value."
+        }
+      }
+    },
+    "intersect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "table",
+        "parentColumn",
+        "childColumn"
+      ],
+      "description": "Intersect table of a many-to-many relationship. Reserved; see relatedList.intersect.",
+      "properties": {
+        "table": {
+          "$ref": "#/$defs/logicalName",
+          "description": "Logical name of the intersect table."
+        },
+        "parentColumn": {
+          "$ref": "#/$defs/logicalName",
+          "description": "Intersect column holding the parent ID."
+        },
+        "childColumn": {
+          "$ref": "#/$defs/logicalName",
+          "description": "Intersect column holding the child ID."
+        }
+      }
+    },
+    "customApi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alias",
+        "name",
+        "response"
+      ],
+      "description": "A Custom API bound to the root table, and the response properties the template reads. The properties are copied from the API when the author adds it, so the data schema needs no metadata. A failed call stops the document: inside the plug-in's transaction Dataverse can't go on after a failed call. Added in 1.3.",
+      "properties": {
+        "alias": {
+          "$ref": "#/$defs/alias",
+          "description": "Property name of the API's object in each record."
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,127}$",
+          "description": "The Custom API's unique name (customapi.uniquename), for example contoso_AccountSummary."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "The API's display name, shown in the editor and as the data schema's description."
+        },
+        "parameters": {
+          "type": "array",
+          "description": "Literal request parameter values. Parameters left out aren't sent. Target is always the record.",
+          "items": {
+            "$ref": "#/$defs/apiParameter"
+          }
+        },
+        "response": {
+          "type": "array",
+          "minItems": 1,
+          "description": "The response properties to read, with their Dataverse types.",
+          "items": {
+            "$ref": "#/$defs/apiProperty"
+          }
+        }
+      }
+    },
+    "apiParameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "value"
+      ],
+      "description": "One literal request parameter of a Custom API. Added in 1.3.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,99}$",
+          "description": "The request parameter's unique name."
+        },
+        "type": {
+          "$ref": "#/$defs/apiParameterType",
+          "description": "The parameter's Dataverse type. Entity, EntityCollection and EntityReference parameters can't take a literal, so they aren't allowed."
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "The value as text, read for the type: an integer, true or false, an invariant decimal, an ISO 8601 date-time, a GUID, or a JSON array of strings for StringArray."
+        }
+      }
+    },
+    "apiProperty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type"
+      ],
+      "description": "One response property of a Custom API. Added in 1.3.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,99}$",
+          "description": "The response property's unique name; also its name in the data."
+        },
+        "type": {
+          "$ref": "#/$defs/apiType",
+          "description": "The property's Dataverse type."
+        },
+        "parseJson": {
+          "type": "boolean",
+          "default": false,
+          "description": "String only: the value holds JSON, parsed into the data."
+        },
+        "schema": {
+          "type": "object",
+          "description": "JSON Schema of a parsed String value, captured from a test call, for completions."
+        }
+      }
+    },
+    "apiType": {
+      "type": "string",
+      "enum": [
+        "Boolean",
+        "DateTime",
+        "Decimal",
+        "Entity",
+        "EntityCollection",
+        "EntityReference",
+        "Float",
+        "Integer",
+        "Money",
+        "Picklist",
+        "String",
+        "StringArray",
+        "Guid"
+      ],
+      "description": "A Custom API field type (customapiresponseproperty and customapirequestparameter type 0 to 12, in this order)."
+    },
+    "apiParameterType": {
+      "type": "string",
+      "enum": [
+        "Boolean",
+        "DateTime",
+        "Decimal",
+        "Float",
+        "Integer",
+        "Money",
+        "Picklist",
+        "String",
+        "StringArray",
+        "Guid"
+      ],
+      "description": "A Custom API request parameter type that takes a literal value: the Custom API field types without Entity, EntityCollection and EntityReference."
+    }
+  }
+}

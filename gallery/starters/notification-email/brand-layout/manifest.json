@@ -1,0 +1,39 @@
+{
+  "binding": {
+    "mode": "unbound"
+  },
+  "category": "notification-email",
+  "description": "Layout for your emails: your company name as a header, each email’s content, and your company footer (the Brand footer snippet).",
+  "key": "brand-layout",
+  "name": "Brand layout",
+  "outputType": "email",
+  "role": "layout",
+  "schemaVersion": "1.6",
+  "starterVersion": 1,
+  "versions": [
+    {
+      "batchLayout": "perRecord",
+      "body": "body.liquid",
+      "engine": {
+        "brc": "1.2.0",
+        "typst": "0.15.1"
+      },
+      "layout": "layout.json",
+      "locale": {
+        "kind": "fixed",
+        "value": "en-US"
+      },
+      "sampleData": "sample-data.json",
+      "schema": "schema.json",
+      "status": "draft",
+      "timeZone": {
+        "kind": "fixed",
+        "value": "America/Toronto"
+      },
+      "version": 1,
+      "uses": [
+        "brand-footer"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+<mjml>
+  <mj-head>
+    <mj-attributes>
+      <mj-all font-family="Helvetica, Arial, sans-serif" />
+      <mj-text font-size="14px" line-height="1.5" color="#222222" padding="0 0 12px" />
+      <mj-table font-size="13px" padding="0 0 12px" />
+      <mj-image padding="0 0 12px" />
+      <mj-button padding="4px 0 16px" inner-padding="10px 20px" />
+      <mj-class name="brc-footer" font-size="12px" color="#616161" align="center" />
+    </mj-attributes>
+    <mj-style>
+      a { color: #0b6e4f; }
+      @media (max-width: 480px) { .brc-hide { display: none !important; } }
+    </mj-style>
+    <mj-preview>{% case lang %}{% when "fr" %}Total {% else %}Total {% endcase %}{{ data.totalamount_label | default: data.totalamount }}</mj-preview>
+  </mj-head>
+  <mj-body background-color="#f4f4f4" width="600px">
+  <mj-wrapper background-color="#ffffff" padding="24px">
+    <mj-section padding="0">
+      <mj-column>
+        <mj-text><h1 style="margin:0;font-size:22px;line-height:1.3;color:#0b6e4f">{% case lang %}{% when "fr" %}Facture {% else %}Invoice {% endcase %}{{ data.invoicenumber }}</h1></mj-text>
+        <mj-text>{% case lang %}{% when "fr" %}Bonjour {% else %}Hello {% endcase %}{{ data.customer.name }}{% case lang %}{% when "fr" %},<br>votre facture du {% else %},<br>your invoice dated {% endcase %}{{ data.createdon | date }}{% case lang %}{% when "fr" %} est jointe. Des questions? Répondez à ce courriel.{% else %} is attached. Questions? Reply to this email.{% endcase %}</mj-text>
+        {% if data.lines == nil or data.lines == blank %}
+        <mj-text>{% case lang %}{% when "fr" %}Aucune ligne.{% else %}No lines.{% endcase %}</mj-text>
+        {% else %}
+        <mj-table cellpadding="0" width="100%">
+          <colgroup><col style="width:60%"><col><col></colgroup>
+          <tr><th style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;background-color:#f0f3f7;text-align:left">{% case lang %}{% when "fr" %}Description{% else %}Description{% endcase %}</th><th class="brc-hide" style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;background-color:#f0f3f7;text-align:right">{% case lang %}{% when "fr" %}Qté{% else %}Qty{% endcase %}</th><th style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;background-color:#f0f3f7;text-align:right">{% case lang %}{% when "fr" %}Montant{% else %}Amount{% endcase %}</th></tr>
+          {% for item in data.lines %}
+          <tr><td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1">{{ item.product.name }}{{ item.productdescription }}</td><td class="brc-hide" style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;text-align:right">{{ item.quantity | num }}</td><td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;text-align:right">{{ item.extendedamount_label | default: item.extendedamount }}</td></tr>
+          {% endfor %}
+          <tr><td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold" colspan="2">{% case lang %}{% when "fr" %}Remise{% else %}Discount{% endcase %}</td><td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;text-align:right">{{ data.totalamountlessfreight | default: data.totallineitemamount | times: -1 | plus: data.totallineitemamount | money: data.totalamount_currency }}</td></tr>
+          <tr><td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold" colspan="2">{% case lang %}{% when "fr" %}Transport{% else %}Freight{% endcase %}</td><td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;text-align:right">{{ data.freightamount_label | default: data.freightamount }}</td></tr>
+          <tr><td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold" colspan="2">{% case lang %}{% when "fr" %}Total{% else %}Total{% endcase %}</td><td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;text-align:right">{{ data.totalamount_label | default: data.totalamount }}</td></tr>
+        </mj-table>
+        {% endif %}
+        {% unless data.duedate == nil or data.duedate == blank or data.duedate == false or data.duedate == 0 %}
+        <mj-text><strong>{% case lang %}{% when "fr" %}À payer le {% else %}Due {% endcase %}</strong><strong>{{ data.duedate | date }}</strong></mj-text>
+        {% endunless %}
+      </mj-column>
+    </mj-section>
+  </mj-wrapper>
+  <mj-wrapper padding="16px 24px">
+    <mj-section padding="0">
+      <mj-column>
+        <mj-text mj-class="brc-footer">{% case lang %}{% when "fr" %}Vous recevez ce courriel parce que vous avez un compte chez nous.{% else %}You receive this email because you have an account with us.{% endcase %}</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-wrapper>
+  </mj-body>
+</mjml>

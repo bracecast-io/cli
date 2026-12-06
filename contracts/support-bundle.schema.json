@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bracecast.io/schemas/support-bundle/1.0.json",
+  "title": "SupportBundle",
+  "description": "What the admin app's Create support bundle downloads and `bracecast import` reads: the chosen templates as brc_Export packages, their recent Render Log metadata, and data to render them with. It holds no field values except records the user explicitly picked, and never field-security columns. Imported, it creates drafts only. Each package is a gallery-package, typed as a plain object because codegen can't follow a reference to another schema file; a contract test validates them against their own schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "kind",
+    "createdOn",
+    "environment",
+    "packages",
+    "renderLog",
+    "data"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\.\\d+$",
+      "description": "Contract version, major.minor. See versions.json."
+    },
+    "kind": {
+      "type": "string",
+      "const": "bracecast-support-bundle",
+      "description": "Tells a support bundle apart from other JSON files given to `bracecast import`."
+    },
+    "createdOn": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the bundle was made, UTC."
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "orgId"
+      ],
+      "description": "Where the bundle came from, so support can match it to renderer telemetry.",
+      "properties": {
+        "url": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "The environment's URL, https://<org>.crm.dynamics.com."
+        },
+        "orgId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "The Dataverse organization ID."
+        },
+        "solutionVersion": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "The installed Bracecast solution version, when the caller can read it."
+        }
+      }
+    },
+    "packages": {
+      "type": "array",
+      "description": "One gallery-package per chosen template, as brc_Export returned it: its published version in effect and, when asked, its latest draft, with assets and label stocks.",
+      "items": {
+        "type": "object",
+        "description": "A gallery-package object."
+      }
+    },
+    "renderLog": {
+      "type": "array",
+      "description": "Recent Render Log rows for the chosen templates, newest first. IDs, status and figures only: no record IDs, names or field values.",
+      "items": {
+        "$ref": "#/$defs/logEntry"
+      }
+    },
+    "data": {
+      "type": "object",
+      "description": "Data to render each template with, keyed by template key. Replaces the package's own sample data when the bundle is imported.",
+      "propertyNames": {
+        "pattern": "^[a-z0-9][a-z0-9-]{0,99}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/templateData"
+      }
+    }
+  },
+  "$defs": {
+    "logEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requestId",
+        "operation",
+        "status",
+        "templateKey",
+        "createdOn"
+      ],
+      "description": "One Render Log row, metadata only.",
+      "properties": {
+        "requestId": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "The call's request ID, as shown in errors and renderer telemetry."
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "render",
+            "query",
+            "export",
+            "import"
+          ],
+          "description": "What the call did."
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "cli",
+            "app"
+          ],
+          "description": "Who made an export or import call. Absent for renders and queries."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "succeeded",
+            "failed"
+          ],
+          "description": "How the call ended."
+        },
+        "errorCode": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "The renderer's error code, for failed calls."
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "How long the call took."
+        },
+        "pages": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Pages rendered, for PDF output."
+        },
+        "recordCount": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Records the call read."
+        },
+        "templateKey": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,99}$",
+          "description": "The template the row is about."
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "The template version used, when the row names one."
+        },
+        "recordTable": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Logical name of the table the records came from, for bound templates."
+        },
+        "createdOn": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the row was written, UTC."
+        }
+      }
+    },
+    "templateData": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "json"
+      ],
+      "description": "The data for one template.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "synthetic",
+            "records"
+          ],
+          "description": "synthetic: generated from the template's schema, no customer data. records: records the user picked, read as the user, with field-security columns removed."
+        },
+        "json": {
+          "type": "object",
+          "description": "The data.json the template renders with. Record-set templates take {\"records\": [...]}, plus parameters when the query declares them."
+        },
+        "removedColumns": {
+          "type": "array",
+          "description": "records only: the field-security columns removed, as table.column.",
+          "items": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "One table.column."
+          }
+        }
+      }
+    }
+  }
+}

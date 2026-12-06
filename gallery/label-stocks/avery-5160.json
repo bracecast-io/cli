@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "key": "avery-5160",
+  "name": "Avery 5160 (US Letter, 30 per sheet)",
+  "source": "https://www.avery.com/templates/5160",
+  "pageWidth": 215.9,
+  "pageHeight": 279.4,
+  "marginTop": 12.7,
+  "marginLeft": 4.7625,
+  "columns": 3,
+  "rows": 10,
+  "cellWidth": 66.675,
+  "cellHeight": 25.4,
+  "gapX": 3.175,
+  "gapY": 0
+}

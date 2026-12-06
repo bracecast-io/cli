@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.3",
+  "key": "contact-list",
+  "name": "Contact list",
+  "description": "All selected contacts in one table.",
+  "outputType": "pdf",
+  "binding": {
+    "mode": "bound",
+    "table": "contact",
+    "scope": "set"
+  },
+  "category": "statement",
+  "versions": [
+    {
+      "version": 1,
+      "status": "published",
+      "effectiveFrom": "2026-11-01T00:00:00Z",
+      "body": "body.typ",
+      "query": "query.json",
+      "schema": "schema.json",
+      "sampleData": "sample-data.json",
+      "batchLayout": "perRecord",
+      "locale": {
+        "kind": "fixed",
+        "value": "en-US"
+      },
+      "timeZone": {
+        "kind": "fixed",
+        "value": "America/Toronto"
+      },
+      "engine": {
+        "typst": "0.15.1",
+        "brc": "0.1.0"
+      }
+    }
+  ],
+  "components": [],
+  "assets": [],
+  "starterVersion": 3
+}

@@ -1,0 +1,38 @@
+{
+  "binding": {
+    "mode": "bound",
+    "table": "incident"
+  },
+  "category": "notification-email",
+  "description": "Email telling a customer their support case is resolved: how it was closed, when it was opened and resolved and who handled it, with a way to reopen it, in English or French.",
+  "key": "case-resolved",
+  "name": "Case resolved",
+  "outputType": "email",
+  "schemaVersion": "1.3",
+  "starterVersion": 1,
+  "versions": [
+    {
+      "batchLayout": "perRecord",
+      "body": "body.liquid",
+      "engine": {
+        "brc": "1.2.0",
+        "typst": "0.15.1"
+      },
+      "layout": "layout.json",
+      "locale": {
+        "kind": "fixed",
+        "value": "en-US"
+      },
+      "query": "query.json",
+      "sampleData": "sample-data.json",
+      "schema": "schema.json",
+      "status": "draft",
+      "subject": "subject.liquid",
+      "timeZone": {
+        "kind": "fixed",
+        "value": "America/Toronto"
+      },
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "binding": {
+    "mode": "bound",
+    "table": "quote"
+  },
+  "category": "notification-email",
+  "description": "Email sending a customer their quote: a summary of the total and the date it is valid until, the lines, discount, freight and total, and an Accept this quote button that writes to the owner, in English or French. Attach the quote PDF when you create the email.",
+  "key": "quote-sent",
+  "name": "Quote sent",
+  "outputType": "email",
+  "schemaVersion": "1.3",
+  "starterVersion": 2,
+  "versions": [
+    {
+      "batchLayout": "perRecord",
+      "body": "body.liquid",
+      "engine": {
+        "brc": "1.2.0",
+        "typst": "0.15.1"
+      },
+      "layout": "layout.json",
+      "locale": {
+        "kind": "fixed",
+        "value": "en-US"
+      },
+      "query": "query.json",
+      "sampleData": "sample-data.json",
+      "schema": "schema.json",
+      "status": "draft",
+      "subject": "subject.liquid",
+      "timeZone": {
+        "kind": "fixed",
+        "value": "America/Toronto"
+      },
+      "version": 1
+    }
+  ]
+}

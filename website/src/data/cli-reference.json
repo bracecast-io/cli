@@ -1,0 +1,198 @@
+{
+  "commands": [
+    {
+      "arguments": [
+        {
+          "description": "A template folder, or a folder of them: every folder holding a manifest.json, searched recursively. A folder of package JSON files (the gallery build's packages/, or brc_Export's output) is unpacked and checked the same way.",
+          "name": "directory"
+        }
+      ],
+      "description": "Check template packages on disk against the contracts: files, hashes, layouts and label stocks.",
+      "name": "validate",
+      "options": [
+        {
+          "description": "Folders holding label stocks as <key>.json, besides label-stocks/ next to each template.",
+          "flag": false,
+          "name": "--label-stocks",
+          "required": false
+        },
+        {
+          "description": "Machine-readable output: {\"templates\": [{\"path\", \"problems\": [{\"file\", \"message\"}]}]}.",
+          "flag": true,
+          "name": "--json",
+          "required": false
+        },
+        {
+          "description": "Also compile each template's newest version through this renderer's /validate. Needs BRC_RENDERER_KEY and BRC_ORG_ID set; nothing is rendered or billed.",
+          "flag": false,
+          "name": "--renderer-url",
+          "required": false
+        }
+      ]
+    },
+    {
+      "arguments": [],
+      "description": "Export templates from an environment into package folders.",
+      "name": "export",
+      "options": [
+        {
+          "description": "The environment's URL, such as https://contoso-dev.crm.dynamics.com.",
+          "flag": false,
+          "name": "--env",
+          "required": true
+        },
+        {
+          "description": "The folder to write: one folder per template and label-stocks/.",
+          "flag": false,
+          "name": "--out",
+          "required": true
+        },
+        {
+          "description": "Template keys to export; all active templates you can read when left out.",
+          "flag": false,
+          "name": "--template",
+          "required": false
+        },
+        {
+          "description": "Also each template's newest draft, under v<n>/.",
+          "flag": true,
+          "name": "--drafts",
+          "required": false
+        },
+        {
+          "description": "Sign in in the browser instead of using a service principal from BRC_TENANT_ID, BRC_CLIENT_ID and BRC_CLIENT_SECRET or BRC_CLIENT_CERTIFICATE.",
+          "flag": true,
+          "name": "--login",
+          "required": false
+        }
+      ]
+    },
+    {
+      "arguments": [
+        {
+          "description": "A template folder, a folder of them, or a support bundle (.json).",
+          "name": "directory"
+        }
+      ],
+      "description": "Import package folders into an environment.",
+      "name": "import",
+      "options": [
+        {
+          "description": "The environment's URL, such as https://contoso-dev.crm.dynamics.com.",
+          "flag": false,
+          "name": "--env",
+          "required": true
+        },
+        {
+          "description": "Only these template keys.",
+          "flag": false,
+          "name": "--template",
+          "required": false
+        },
+        {
+          "description": "Folders holding label stocks as <key>.json, besides label-stocks/ next to each template.",
+          "flag": false,
+          "name": "--label-stocks",
+          "required": false
+        },
+        {
+          "description": "Report what would change and write nothing.",
+          "flag": true,
+          "name": "--dry-run",
+          "required": false
+        },
+        {
+          "description": "Publish each new draft through brc_Publish, with the package's effective dates.",
+          "flag": true,
+          "name": "--publish",
+          "required": false
+        },
+        {
+          "description": "Stop at the first template that is blocked or left as a draft, and exit 1.",
+          "flag": true,
+          "name": "--strict",
+          "required": false
+        },
+        {
+          "description": "Change existing label stocks and images that differ. They are live: published documents change too.",
+          "flag": true,
+          "name": "--update-shared",
+          "required": false
+        },
+        {
+          "description": "Machine-readable output: the import-result of each template.",
+          "flag": true,
+          "name": "--json",
+          "required": false
+        },
+        {
+          "description": "Sign in in the browser instead of using a service principal from BRC_TENANT_ID, BRC_CLIENT_ID and BRC_CLIENT_SECRET or BRC_CLIENT_CERTIFICATE.",
+          "flag": true,
+          "name": "--login",
+          "required": false
+        }
+      ]
+    },
+    {
+      "arguments": [
+        {
+          "description": "A folder of template folders, as export writes it.",
+          "name": "directory"
+        }
+      ],
+      "description": "Compare package folders with an environment.",
+      "name": "diff",
+      "options": [
+        {
+          "description": "The environment's URL, such as https://contoso-dev.crm.dynamics.com.",
+          "flag": false,
+          "name": "--env",
+          "required": true
+        },
+        {
+          "description": "Compare with the environment's newest drafts too, as export --drafts writes them.",
+          "flag": true,
+          "name": "--drafts",
+          "required": false
+        },
+        {
+          "description": "Folders holding label stocks as <key>.json, besides label-stocks/ next to each template, as import takes them.",
+          "flag": false,
+          "name": "--label-stocks",
+          "required": false
+        },
+        {
+          "description": "Machine-readable output: {\"changed\", \"onlyInPackage\", \"onlyInEnvironment\"} file lists.",
+          "flag": true,
+          "name": "--json",
+          "required": false
+        },
+        {
+          "description": "Sign in in the browser instead of using a service principal from BRC_TENANT_ID, BRC_CLIENT_ID and BRC_CLIENT_SECRET or BRC_CLIENT_CERTIFICATE.",
+          "flag": true,
+          "name": "--login",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "description": "Bracecast template packages: validate, export, import and diff. See https://bracecast.io/docs/alm.",
+  "exitCodes": [
+    {
+      "code": 0,
+      "meaning": "Success. For diff: no differences."
+    },
+    {
+      "code": 1,
+      "meaning": "Validation errors, or bad arguments. For diff: differences found. With import --strict: the first blocked template."
+    },
+    {
+      "code": 2,
+      "meaning": "Sign-in or connection failure. For diff: couldn't compare."
+    },
+    {
+      "code": 3,
+      "meaning": "Import finished with a template blocked or, with --publish, left as a draft."
+    }
+  ]
+}

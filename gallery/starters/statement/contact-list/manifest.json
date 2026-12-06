@@ -1,0 +1,38 @@
+{
+  "binding": {
+    "mode": "bound",
+    "scope": "set",
+    "table": "contact"
+  },
+  "category": "statement",
+  "description": "All selected contacts in one list: name, job title, email, phone and city. A record-set template: the selection renders once as data.records.",
+  "key": "contact-list",
+  "name": "Contact list",
+  "outputType": "pdf",
+  "schemaVersion": "1.3",
+  "starterVersion": 2,
+  "versions": [
+    {
+      "batchLayout": "perRecord",
+      "body": "body.typ",
+      "engine": {
+        "brc": "1.2.0",
+        "typst": "0.15.1"
+      },
+      "layout": "layout.json",
+      "locale": {
+        "kind": "fixed",
+        "value": "en-US"
+      },
+      "query": "query.json",
+      "sampleData": "sample-data.json",
+      "schema": "schema.json",
+      "status": "draft",
+      "timeZone": {
+        "kind": "fixed",
+        "value": "America/Toronto"
+      },
+      "version": 1
+    }
+  ]
+}

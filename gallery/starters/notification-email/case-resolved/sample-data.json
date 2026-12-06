@@ -1,0 +1,25 @@
+{
+  "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=incident&id=00000000-0000-4000-8000-000000000070",
+  "ticketnumber": "CAS-01042-Z8M3",
+  "title": "Connected oven no longer shows in the app",
+  "description": "Since the firmware update on Monday the oven doesn’t appear in the mobile app. We restarted the oven and the router.",
+  "prioritycode": 1,
+  "prioritycode_label": "High",
+  "statuscode": 5,
+  "statuscode_label": "Problem Solved",
+  "createdon": "2026-11-02T14:14:00Z",
+  "modifiedon": "2026-11-06T15:45:00Z",
+  "customer": {
+    "id": "00000000-0000-4000-8000-000000000020",
+    "name": "Contoso Pharmaceuticals",
+    "type": "account",
+    "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=account&id=00000000-0000-4000-8000-000000000020"
+  },
+  "owner": {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "name": "Avery Laurent",
+    "type": "systemuser",
+    "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=systemuser&id=00000000-0000-4000-8000-000000000002",
+    "fullname": "Avery Laurent"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "binding": {
+    "mode": "bound",
+    "table": "incident"
+  },
+  "category": "prompt-context",
+  "description": "A support case as context for an AI assistant: instructions and the case’s facts as a cached start, then the email conversation, newest kept within its budget. About 1,000 tokens for a typical case.",
+  "key": "case-summary",
+  "name": "Case summary context",
+  "outputType": "text",
+  "schemaVersion": "1.3",
+  "starterVersion": 1,
+  "textFormat": "markdown",
+  "versions": [
+    {
+      "batchLayout": "perRecord",
+      "body": "body.md",
+      "engine": {
+        "brc": "1.2.0",
+        "typst": "0.15.1"
+      },
+      "layout": "layout.json",
+      "locale": {
+        "kind": "fixed",
+        "value": "en-US"
+      },
+      "query": "query.json",
+      "sampleData": "sample-data.json",
+      "schema": "schema.json",
+      "status": "draft",
+      "timeZone": {
+        "kind": "fixed",
+        "value": "America/Toronto"
+      },
+      "version": 1
+    }
+  ]
+}

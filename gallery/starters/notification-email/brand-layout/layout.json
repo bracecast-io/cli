@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "2.7",
+  "bodyHash": "1d4fb2d8fa1e156bdfc55c58a2a414332395f91378b3335f4c3ac78eae757c3e",
+  "page": {},
+  "email": {
+    "accent": "#1F5F8B",
+    "footer": [
+      {
+        "id": "footer",
+        "kind": "snippet",
+        "key": "brand-footer",
+        "args": {}
+      }
+    ]
+  },
+  "blocks": [
+    {
+      "id": "brand",
+      "kind": "when",
+      "field": "company.name",
+      "blocks": [
+        {
+          "id": "brand-name",
+          "kind": "heading",
+          "level": 1,
+          "content": [
+            {
+              "field": "company.name",
+              "format": "raw"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rule",
+      "kind": "divider"
+    },
+    {
+      "id": "content",
+      "kind": "content"
+    }
+  ]
+}

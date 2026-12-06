@@ -1,0 +1,492 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Quote",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Link to the record in the app"
+    },
+    "quotenumber": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Quote ID"
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Name"
+    },
+    "createdon": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Created On",
+      "x-brc": {
+        "type": "dateTime"
+      }
+    },
+    "createdon_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Created On, formatted"
+    },
+    "effectivefrom": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Effective From",
+      "x-brc": {
+        "type": "date"
+      }
+    },
+    "effectivefrom_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Effective From, formatted"
+    },
+    "effectiveto": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Effective To",
+      "x-brc": {
+        "type": "date"
+      }
+    },
+    "effectiveto_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Effective To, formatted"
+    },
+    "totallineitemamount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Detail Amount",
+      "x-brc": {
+        "type": "money"
+      }
+    },
+    "totallineitemamount_currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 4217 currency of totallineitemamount"
+    },
+    "totallineitemamount_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Detail Amount, formatted"
+    },
+    "totalamountlessfreight": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Total Pre-Freight Amount",
+      "x-brc": {
+        "type": "money"
+      }
+    },
+    "totalamountlessfreight_currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 4217 currency of totalamountlessfreight"
+    },
+    "totalamountlessfreight_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Total Pre-Freight Amount, formatted"
+    },
+    "totaltax": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Total Tax",
+      "x-brc": {
+        "type": "money"
+      }
+    },
+    "totaltax_currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 4217 currency of totaltax"
+    },
+    "totaltax_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Total Tax, formatted"
+    },
+    "freightamount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Freight Amount",
+      "x-brc": {
+        "type": "money"
+      }
+    },
+    "freightamount_currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 4217 currency of freightamount"
+    },
+    "freightamount_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Freight Amount, formatted"
+    },
+    "totalamount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Total Amount",
+      "x-brc": {
+        "type": "money"
+      }
+    },
+    "totalamount_currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 4217 currency of totalamount"
+    },
+    "totalamount_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Total Amount, formatted"
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Description"
+    },
+    "customer": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Customer",
+      "x-brc": {
+        "type": "lookup"
+      },
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Account Name"
+        },
+        "type": {
+          "type": "string",
+          "description": "Logical name of the table the lookup points at"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Link to the record in the app"
+        },
+        "address1_line1": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Address 1: Street 1"
+        },
+        "address1_city": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Address 1: City"
+        },
+        "address1_stateorprovince": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Address 1: State/Province"
+        },
+        "address1_postalcode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Address 1: ZIP/Postal Code"
+        },
+        "address1_country": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Address 1: Country/Region"
+        },
+        "fullname": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full Name"
+        }
+      }
+    },
+    "customer_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Customer, formatted"
+    },
+    "lines": {
+      "type": "array",
+      "description": "Quote Product",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Link to the record in the app"
+          },
+          "productdescription": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Write-In Product"
+          },
+          "quantity": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Quantity",
+            "x-brc": {
+              "type": "decimal"
+            }
+          },
+          "quantity_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Quantity, formatted"
+          },
+          "priceperunit": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Price Per Unit",
+            "x-brc": {
+              "type": "money"
+            }
+          },
+          "priceperunit_currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ISO 4217 currency of priceperunit"
+          },
+          "priceperunit_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Price Per Unit, formatted"
+          },
+          "baseamount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Amount",
+            "x-brc": {
+              "type": "money"
+            }
+          },
+          "baseamount_currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ISO 4217 currency of baseamount"
+          },
+          "baseamount_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Amount, formatted"
+          },
+          "manualdiscountamount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Manual Discount",
+            "x-brc": {
+              "type": "money"
+            }
+          },
+          "manualdiscountamount_currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ISO 4217 currency of manualdiscountamount"
+          },
+          "manualdiscountamount_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Manual Discount, formatted"
+          },
+          "tax": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Tax",
+            "x-brc": {
+              "type": "money"
+            }
+          },
+          "tax_currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ISO 4217 currency of tax"
+          },
+          "tax_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Tax, formatted"
+          },
+          "extendedamount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Extended Amount",
+            "x-brc": {
+              "type": "money"
+            }
+          },
+          "extendedamount_currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ISO 4217 currency of extendedamount"
+          },
+          "extendedamount_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Extended Amount, formatted"
+          },
+          "product": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Existing Product",
+            "x-brc": {
+              "type": "lookup"
+            },
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Name"
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Link to the record in the app"
+              },
+              "productnumber": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Product ID"
+              }
+            }
+          },
+          "product_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Existing Product, formatted"
+          }
+        }
+      }
+    }
+  }
+}

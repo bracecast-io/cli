@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0",
+  "manifest": {
+    "schemaVersion": "1.3",
+    "key": "contact-address",
+    "name": "Contact address labels",
+    "description": "Name and postal address on Avery 5160 labels.",
+    "outputType": "pdf",
+    "binding": {
+      "mode": "bound",
+      "table": "contact"
+    },
+    "category": "mailing-labels",
+    "starterVersion": 2,
+    "versions": [
+      {
+        "version": 1,
+        "status": "draft",
+        "body": "body.typ",
+        "layout": "layout.json",
+        "query": "query.json",
+        "schema": "schema.json",
+        "sampleData": "sample-data.json",
+        "batchLayout": "labelSheet",
+        "labelStock": "avery-5160",
+        "locale": {
+          "kind": "fixed",
+          "value": "en-US"
+        },
+        "timeZone": {
+          "kind": "fixed",
+          "value": "America/Toronto"
+        },
+        "engine": {
+          "typst": "0.15.1",
+          "brc": "1.1.0"
+        }
+      }
+    ]
+  },
+  "files": {
+    "body.typ": "#brc.label-cell(theme: theme)[#data.fullname]\n",
+    "layout.json": "{\"schemaVersion\":\"1.0\"}\n",
+    "query.json": "{}\n",
+    "schema.json": "{}\n",
+    "sample-data.json": "{}\n"
+  },
+  "labelStocks": [
+    {
+      "schemaVersion": "1.0",
+      "key": "avery-5160",
+      "name": "Avery 5160 (US Letter, 30 per sheet)",
+      "source": "https://www.avery.com/templates/5160",
+      "pageWidth": 215.9,
+      "pageHeight": 279.4,
+      "marginTop": 12.7,
+      "marginLeft": 4.7625,
+      "columns": 3,
+      "rows": 10,
+      "cellWidth": 66.675,
+      "cellHeight": 25.4,
+      "gapX": 3.175,
+      "gapY": 0
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=incident&id=00000000-0000-4000-8000-000000000040",
+  "ticketnumber": "CAS-01042",
+  "title": "Connected oven no longer shows in the app",
+  "description": "Since the firmware update on Monday the oven doesn't appear in the mobile app. The customer has restarted the oven and the router.",
+  "prioritycode": 1,
+  "prioritycode_label": "High",
+  "statuscode": 1,
+  "statuscode_label": "In Progress",
+  "createdon": "2026-11-02T14:14:00Z",
+  "customer": {
+    "id": "00000000-0000-4000-8000-000000000001",
+    "name": "Boulangerie Tremblay",
+    "type": "account",
+    "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=account&id=00000000-0000-4000-8000-000000000001"
+  },
+  "emails": [
+    {
+      "url": null,
+      "subject": "RE: Oven offline",
+      "description": "<p>Thanks. Could you send the oven’s serial number? It’s on the label inside the door.</p>",
+      "directioncode": true,
+      "directioncode_label": "Outgoing",
+      "createdon": "2026-11-02T16:02:00Z"
+    },
+    {
+      "url": null,
+      "subject": "Oven offline",
+      "description": "<p>Our connected oven no longer shows in the app since the update. We restarted it twice.</p>",
+      "directioncode": false,
+      "directioncode_label": "Incoming",
+      "createdon": "2026-11-02T14:14:00Z"
+    }
+  ]
+}

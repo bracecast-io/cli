@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bracecast.io/schemas/gallery-package/1.2.json",
+  "title": "GalleryPackage",
+  "description": "A template package in transit: one starter as GET /gallery/packages/{key} serves it, and one template as brc_Export returns it and brc_Import takes it. It holds the manifest, the text of every file the manifest names, the bytes of its assets, and the label stocks it uses, so one request carries everything. manifest is a template-package and each label stock a label-stock; they are typed as plain objects here because codegen can't follow a reference to another schema file, and a contract test validates them against their own schemas.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "manifest",
+    "files",
+    "labelStocks"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\.\\d+$",
+      "description": "Contract version, major.minor. See versions.json."
+    },
+    "manifest": {
+      "type": "object",
+      "description": "The package's manifest.json, a template-package. A gallery starter's has starterVersion set, exactly one version (it becomes the template's first draft, whatever its status) and no components or assets; since 1.2 it may be a snippet or layout (role), or name them (frame, uses) by their starter keys. An exported template's holds its published version and, when asked, its latest draft, plus its assets."
+    },
+    "files": {
+      "type": "object",
+      "description": "The UTF-8 text of every file the manifest's versions name (body, layout, query, schema, sample data, subject), keyed by its relative path in the package. Generated types don't apply propertyNames: consumers check each key against this pattern themselves and never write a key to disk unchecked.",
+      "propertyNames": {
+        "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9._/-]{1,200}(?!\\n)$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "description": "The file's text."
+      }
+    },
+    "assets": {
+      "type": "object",
+      "description": "The bytes of every file the manifest's assets name, Base64, keyed by its relative path in the package (assets/logo.png). Absent or empty for gallery starters, which carry text files only. Keys are checked as for files. Added in 1.1.",
+      "propertyNames": {
+        "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9._/-]{1,200}(?!\\n)$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+        "description": "The file's bytes, Base64."
+      }
+    },
+    "labelStocks": {
+      "type": "array",
+      "description": "The label stocks the manifest's versions name, each a label-stock. Empty when none.",
+      "items": {
+        "type": "object",
+        "description": "A label-stock object."
+      }
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "2.3",
+  "bodyHash": "73867b8657f1304e16c55593b590c2df2457993e89cfffad3fc70526b96b0a55",
+  "page": {},
+  "email": {
+    "accent": "#1F5F8B",
+    "subject": [
+      {
+        "text": "Case "
+      },
+      {
+        "field": "ticketnumber",
+        "format": "raw"
+      },
+      {
+        "text": " resolved"
+      }
+    ],
+    "preview": [
+      {
+        "field": "title",
+        "format": "raw"
+      }
+    ],
+    "footer": [
+      {
+        "id": "footer-why",
+        "kind": "text",
+        "content": [
+          {
+            "text": "You receive this email because you contacted our support team."
+          }
+        ]
+      }
+    ],
+    "subjectHash": "e96854df5299db3e8835c3ccf5872d268d95d464c1cbba4a72b17ea48c247724"
+  },
+  "translations": {
+    "fr": {
+      "Case ": "Dossier ",
+      "Hello ": "Bonjour ",
+      "Priority": "Priorité",
+      "Opened": "Ouvert le",
+      "Assigned to": "Assigné à",
+      "Status": "Statut",
+      "Updated": "Mis à jour le",
+      "You receive this email because you contacted our support team.": "Vous recevez ce courriel parce que vous avez contacté notre équipe de soutien.",
+      " resolved": " résolu",
+      "Your case is resolved": "Votre dossier est résolu",
+      ",\nwe’ve resolved case ": ",\nnous avons résolu le dossier ",
+      ", “": ", « ",
+      "”.": " ».",
+      "Resolution": "Résolution",
+      "Resolved": "Résolu le",
+      "Handled by": "Traité par",
+      "Still having trouble? Reply to this email and we’ll reopen your case.": "Le problème persiste? Répondez à ce courriel et nous rouvrirons votre dossier."
+    }
+  },
+  "blocks": [
+    {
+      "id": "title",
+      "kind": "heading",
+      "level": 1,
+      "content": [
+        {
+          "text": "Your case is resolved"
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "kind": "text",
+      "content": [
+        {
+          "text": "Hello "
+        },
+        {
+          "field": "customer.name"
+        },
+        {
+          "text": ",\nwe’ve resolved case "
+        },
+        {
+          "field": "ticketnumber",
+          "format": "raw"
+        },
+        {
+          "text": ", “"
+        },
+        {
+          "field": "title",
+          "format": "raw"
+        },
+        {
+          "text": "”."
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "kind": "fields",
+      "pairs": [
+        {
+          "label": "Resolution",
+          "field": "statuscode"
+        },
+        {
+          "label": "Opened",
+          "field": "createdon",
+          "format": "date"
+        },
+        {
+          "label": "Resolved",
+          "field": "modifiedon",
+          "format": "date"
+        },
+        {
+          "label": "Handled by",
+          "field": "owner.name"
+        }
+      ]
+    },
+    {
+      "id": "reopen",
+      "kind": "text",
+      "content": [
+        {
+          "text": "Still having trouble? Reply to this email and we’ll reopen your case."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Brand layout",
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": "object",
+      "properties": {
+        "company": {
+          "type": "object",
+          "description": "Your company, as the email it’s in passes it",
+          "properties": {
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Company name"
+            },
+            "address": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Postal address, on one line"
+            }
+          }
+        }
+      }
+    }
+  }
+}

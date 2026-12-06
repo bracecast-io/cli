@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "2.3",
+  "bodyHash": "89b7081331e6f3da592c142f58e4f967df1b9a2854995e40ca89c99b08fb55dd",
+  "page": {},
+  "email": {
+    "accent": "#1F5F8B",
+    "subject": [
+      {
+        "text": "We’ve received your request: case "
+      },
+      {
+        "field": "ticketnumber",
+        "format": "raw"
+      }
+    ],
+    "preview": [
+      {
+        "field": "title",
+        "format": "raw"
+      }
+    ],
+    "footer": [
+      {
+        "id": "footer-why",
+        "kind": "text",
+        "content": [
+          {
+            "text": "You receive this email because you contacted our support team."
+          }
+        ]
+      }
+    ],
+    "subjectHash": "8f5f6099a067f07813ca74bba69bf28c632f9b660da5a5c506bd95285304d22e"
+  },
+  "translations": {
+    "fr": {
+      "Case ": "Dossier ",
+      "Hello ": "Bonjour ",
+      "Priority": "Priorité",
+      "Opened": "Ouvert le",
+      "Assigned to": "Assigné à",
+      "Status": "Statut",
+      "Updated": "Mis à jour le",
+      "You receive this email because you contacted our support team.": "Vous recevez ce courriel parce que vous avez contacté notre équipe de soutien.",
+      "We’ve received your request: case ": "Nous avons reçu votre demande : dossier ",
+      ",\nthank you for contacting us. We’ve opened a case for your request and will get back to you soon. Keep the case number in the subject when you reply.": ",\nmerci de nous avoir contactés. Nous avons ouvert un dossier pour votre demande et vous répondrons bientôt. Gardez le numéro de dossier dans l’objet quand vous répondez.",
+      "Title": "Titre",
+      "What you told us": "Ce que vous nous avez dit"
+    }
+  },
+  "blocks": [
+    {
+      "id": "title",
+      "kind": "heading",
+      "level": 1,
+      "content": [
+        {
+          "text": "Case "
+        },
+        {
+          "field": "ticketnumber",
+          "format": "raw"
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "kind": "text",
+      "content": [
+        {
+          "text": "Hello "
+        },
+        {
+          "field": "customer.name"
+        },
+        {
+          "text": ",\nthank you for contacting us. We’ve opened a case for your request and will get back to you soon. Keep the case number in the subject when you reply."
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "kind": "fields",
+      "pairs": [
+        {
+          "label": "Title",
+          "field": "title"
+        },
+        {
+          "label": "Priority",
+          "field": "prioritycode"
+        },
+        {
+          "label": "Opened",
+          "field": "createdon",
+          "format": "date"
+        },
+        {
+          "label": "Assigned to",
+          "field": "owner.name"
+        }
+      ]
+    },
+    {
+      "id": "described",
+      "kind": "when",
+      "field": "description",
+      "blocks": [
+        {
+          "id": "described-label",
+          "kind": "text",
+          "content": [
+            {
+              "text": "What you told us",
+              "bold": true
+            }
+          ]
+        },
+        {
+          "id": "described-text",
+          "kind": "text",
+          "content": [
+            {
+              "field": "description",
+              "format": "raw"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

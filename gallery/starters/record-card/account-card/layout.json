@@ -1,0 +1,211 @@
+{
+  "schemaVersion": "2.3",
+  "page": {},
+  "email": {
+    "accent": "#0f6cbd",
+    "background": "#ffffff",
+    "contentBackground": "#ffffff",
+    "font": "segoe",
+    "paddingPx": 12,
+    "sizePx": 14
+  },
+  "translations": {
+    "fr": {
+      "Account number": "N° de compte",
+      "Industry": "Secteur",
+      "Primary contact": "Contact principal",
+      "Owner": "Responsable",
+      "Credit limit": "Limite de crédit",
+      "Credit hold": "Crédit suspendu",
+      "Open tasks": "Tâches ouvertes",
+      "Subject": "Objet",
+      "Due": "Échéance",
+      "Contacts": "Contacts",
+      "Name": "Nom",
+      "Job title": "Fonction",
+      "No contacts.": "Aucun contact."
+    }
+  },
+  "blocks": [
+    {
+      "id": "name",
+      "kind": "heading",
+      "level": 2,
+      "content": [
+        {
+          "field": "name",
+          "linkField": "url"
+        }
+      ]
+    },
+    {
+      "id": "facts",
+      "kind": "fields",
+      "perRow": 1,
+      "pairs": [
+        {
+          "label": "Account number",
+          "field": "accountnumber"
+        },
+        {
+          "label": "Industry",
+          "field": "industrycode"
+        },
+        {
+          "label": "Primary contact",
+          "field": "primaryContact"
+        },
+        {
+          "label": "Owner",
+          "field": "owner"
+        },
+        {
+          "label": "Credit limit",
+          "field": "creditlimit"
+        },
+        {
+          "label": "Credit hold",
+          "field": "creditonhold"
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "kind": "when",
+      "field": "openTasks",
+      "blocks": [
+        {
+          "id": "tasks-title",
+          "kind": "heading",
+          "level": 3,
+          "content": [
+            {
+              "text": "Open tasks"
+            }
+          ]
+        },
+        {
+          "id": "tasks-table",
+          "kind": "table",
+          "list": "openTasks",
+          "columns": [
+            {
+              "width": "70%"
+            },
+            {
+              "align": "right"
+            }
+          ],
+          "head": [
+            [
+              {
+                "content": [
+                  {
+                    "text": "Subject",
+                    "bold": true
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "text": "Due",
+                    "bold": true
+                  }
+                ]
+              }
+            ]
+          ],
+          "rows": [
+            [
+              {
+                "content": [
+                  {
+                    "field": "subject",
+                    "linkField": "url"
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "field": "scheduledend",
+                    "format": "date"
+                  }
+                ]
+              }
+            ]
+          ],
+          "style": {
+            "borders": "horizontal"
+          }
+        }
+      ]
+    },
+    {
+      "id": "contacts-title",
+      "kind": "heading",
+      "level": 3,
+      "content": [
+        {
+          "text": "Contacts"
+        }
+      ]
+    },
+    {
+      "id": "contacts-table",
+      "kind": "table",
+      "list": "contacts",
+      "empty": "No contacts.",
+      "columns": [
+        {
+          "width": "50%"
+        },
+        {}
+      ],
+      "head": [
+        [
+          {
+            "content": [
+              {
+                "text": "Name",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "Job title",
+                "bold": true
+              }
+            ]
+          }
+        ]
+      ],
+      "rows": [
+        [
+          {
+            "content": [
+              {
+                "field": "fullname",
+                "linkField": "url"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "field": "jobtitle"
+              }
+            ]
+          }
+        ]
+      ],
+      "style": {
+        "borders": "horizontal"
+      }
+    }
+  ],
+  "bodyHash": "fcb38a9355b2185f5fdb4a57fd912a2348d4976a75870e08f278addc0c36c601"
+}

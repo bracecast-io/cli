@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Brand button",
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": "object",
+      "properties": {}
+    },
+    "label": {
+      "type": "string",
+      "description": "The button’s text, such as View your case"
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Where the button goes: a web address"
+    }
+  },
+  "required": [
+    "label"
+  ]
+}

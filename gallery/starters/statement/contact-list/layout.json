@@ -1,0 +1,128 @@
+{
+  "schemaVersion": "2.0",
+  "bodyHash": "cb32e1e04bfa1829a0640e7c9078ab08d6f3f6c66723553e210a3752e33b3638",
+  "page": {},
+  "translations": {
+    "fr": {
+      "Contact list": "Liste de contacts",
+      "Name": "Nom",
+      "Job title": "Fonction",
+      "Email": "Courriel",
+      "Phone": "Téléphone",
+      "City": "Ville"
+    }
+  },
+  "blocks": [
+    {
+      "id": "header",
+      "kind": "header",
+      "title": [
+        {
+          "text": "Contact list"
+        }
+      ]
+    },
+    {
+      "id": "count",
+      "kind": "typst",
+      "source": "// How many contacts the list holds: a layout can only show fields, so the count is code.\n#brc.kv(((\"Contacts\", brc.num(brc.default(brc.field(data, \"records\"), ()).len())),))"
+    },
+    {
+      "id": "contacts",
+      "kind": "table",
+      "list": "records",
+      "columns": [
+        {
+          "width": "1fr"
+        },
+        {},
+        {},
+        {},
+        {}
+      ],
+      "head": [
+        [
+          {
+            "content": [
+              {
+                "text": "Name",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "Job title",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "Email",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "Phone",
+                "bold": true
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "City",
+                "bold": true
+              }
+            ]
+          }
+        ]
+      ],
+      "rows": [
+        [
+          {
+            "content": [
+              {
+                "field": "fullname"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "field": "jobtitle"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "field": "emailaddress1"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "field": "telephone1"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "field": "address1_city"
+              }
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

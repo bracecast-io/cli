@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Case",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Link to the record in the app"
+    },
+    "ticketnumber": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Case Number"
+    },
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Case Title"
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Description"
+    },
+    "prioritycode": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Priority",
+      "x-brc": {
+        "type": "optionSet"
+      }
+    },
+    "prioritycode_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Priority, formatted"
+    },
+    "statuscode": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Status Reason",
+      "x-brc": {
+        "type": "optionSet"
+      }
+    },
+    "statuscode_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Status Reason, formatted"
+    },
+    "createdon": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Created On",
+      "x-brc": {
+        "type": "dateTime"
+      }
+    },
+    "createdon_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Created On, formatted"
+    },
+    "modifiedon": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Modified On",
+      "x-brc": {
+        "type": "dateTime"
+      }
+    },
+    "modifiedon_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Modified On, formatted"
+    },
+    "customer": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Customer",
+      "x-brc": {
+        "type": "lookup"
+      },
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Account Name"
+        },
+        "type": {
+          "type": "string",
+          "description": "Logical name of the table the lookup points at"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Link to the record in the app"
+        },
+        "fullname": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full Name"
+        }
+      }
+    },
+    "customer_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Customer, formatted"
+    },
+    "owner": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Owner",
+      "x-brc": {
+        "type": "lookup"
+      },
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Team Name"
+        },
+        "type": {
+          "type": "string",
+          "description": "Logical name of the table the lookup points at"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Link to the record in the app"
+        },
+        "fullname": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full Name"
+        }
+      }
+    },
+    "owner_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Owner, formatted"
+    }
+  }
+}

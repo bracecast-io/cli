@@ -1,0 +1,98 @@
+{
+  "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=account&id=00000000-0000-4000-8000-000000000020",
+  "name": "Contoso Pharmaceuticals",
+  "accountnumber": "ACC-1042",
+  "industrycode": 6,
+  "industrycode_label": "Consulting",
+  "accountcategorycode": 1,
+  "accountcategorycode_label": "Preferred Customer",
+  "numberofemployees": 1250,
+  "creditlimit": 250000.0,
+  "creditlimit_currency": "CAD",
+  "creditonhold": false,
+  "creditonhold_label": "No",
+  "revenue": 18500000.0,
+  "revenue_currency": "CAD",
+  "address1_line1": "100 King Street West",
+  "address1_city": "Toronto",
+  "address1_stateorprovince": "ON",
+  "address1_postalcode": "M5X 1A9",
+  "address1_country": "Canada",
+  "createdon": "2024-02-14T15:20:00Z",
+  "description": "Key account for the Ontario region.\nRenewal review in Q1.",
+  "logo": null,
+  "primaryContact": {
+    "id": "00000000-0000-4000-8000-000000000010",
+    "name": "Morgan Lee",
+    "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=contact&id=00000000-0000-4000-8000-000000000010",
+    "fullname": "Morgan Lee",
+    "emailaddress1": "morgan.lee@example.com",
+    "telephone1": "+1 555 0100",
+    "jobtitle": "Operations Director"
+  },
+  "owner": {
+    "id": "00000000-0000-4000-8000-000000000002",
+    "name": "Avery Laurent",
+    "type": "systemuser",
+    "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=systemuser&id=00000000-0000-4000-8000-000000000002",
+    "fullname": "Avery Laurent"
+  },
+  "contacts": [
+    {
+      "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=contact&id=00000000-0000-4000-8000-000000000010",
+      "fullname": "Morgan Lee",
+      "jobtitle": "Operations Director",
+      "emailaddress1": "morgan.lee@example.com",
+      "birthdate": "1984-05-21",
+      "preferredcontactmethodcode": 2,
+      "preferredcontactmethodcode_label": "Email",
+      "creditlimit": 5000.0,
+      "creditlimit_currency": "CAD",
+      "donotemail": false,
+      "donotemail_label": "Allow"
+    },
+    {
+      "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=contact&id=00000000-0000-4000-8000-000000000011",
+      "fullname": "Sam Rivera",
+      "jobtitle": "Buyer",
+      "emailaddress1": "sam.rivera@example.com",
+      "birthdate": null,
+      "preferredcontactmethodcode": 3,
+      "preferredcontactmethodcode_label": "Phone",
+      "creditlimit": null,
+      "creditlimit_currency": "CAD",
+      "donotemail": null,
+      "donotemail_label": null
+    }
+  ],
+  "openTasks": [
+    {
+      "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=task&id=00000000-0000-4000-8000-000000000030",
+      "subject": "Send the renewal proposal",
+      "scheduledend": "2026-11-03T02:00:00Z",
+      "prioritycode": 2,
+      "prioritycode_label": "High",
+      "owner": {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "Avery Laurent",
+        "type": "systemuser",
+        "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=systemuser&id=00000000-0000-4000-8000-000000000002",
+        "fullname": "Avery Laurent"
+      }
+    },
+    {
+      "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=task&id=00000000-0000-4000-8000-000000000031",
+      "subject": "Confirm delivery dates",
+      "scheduledend": "2026-11-10T17:00:00Z",
+      "prioritycode": 1,
+      "prioritycode_label": "Normal",
+      "owner": {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "name": "Avery Laurent",
+        "type": "systemuser",
+        "url": "https://contoso.crm.dynamics.com/main.aspx?pagetype=entityrecord&etn=systemuser&id=00000000-0000-4000-8000-000000000002",
+        "fullname": "Avery Laurent"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bracecast.io/schemas/layout/2.7.json",
+  "title": "Layout",
+  "description": "A visual layout of brc blocks for a PDF template version, edited in the PCF editor's Visual mode and stored in brc_layout. The editor generates the Typst body from it, one way; the body stays what renders. bodyHash tells the editor whether the body was edited in code since. Phase 6's AI composer emits the same shape as its layout spec. Layout 2.x generates for brc >= 1.2 and < 2: a version pinned to an earlier brc can't be edited in Visual mode until it moves to 1.2 (the editor offers the move on a draft). Layout 2.0 replaced 1.x's line-items table with rows of cells and its footer runs with slots; the editor migrates a 1.x layout when it opens one and writes 2.0 on the next save. Layout 2.1 added a run's linkField and linkExpr, a columns block's widths and the colbreak block; writers store 2.1 when a layout uses one of them and may keep 2.0 otherwise. Layout 2.2 added a header's asset, its logo from a template image; writers store 2.2 when a layout uses it. Layout 2.3 added email layouts (the email setup, the button, divider, spacer and liquid blocks, a block's url, alt, fill, textColor, fullWidthOnPhone, heightPx and stackOnPhone, a table column's hideOnPhone, and px widths); writers store 2.3 when a layout uses any of them. Layout 2.4 added an email's css and a block's cssClass; writers store 2.4 when a layout uses either. Layout 2.5 added Markdown layouts for Markdown text templates (the text setup, the quote, codeblock, rule, prompt and conversation blocks and their properties, and the check list style); writers store 2.5 when a layout uses any of them. Layout 2.6 added a prompt section's cached, which marks the prompt's cacheable start for LLM prompt caching; writers store 2.6 when a layout uses it. Layout 2.7 added email snippets and layouts: the snippet block (key, args), which places a Snippet-role template, and the content block, where a Layout-role template puts each email's own content; writers store 2.7 when a layout uses either. A Markdown layout, one with text set, generates Markdown with Liquid for a Markdown text template: the exact text is fixed by the reference generator (pcf/visual/generateMarkdown.ts) and its goldens, which the renderer renders in CI. In a Markdown layout, expr is a Liquid output expression, definitions are Liquid, and only the heading, text, list, fields, table, section, when, quote, codeblock, rule, prompt, conversation and liquid blocks apply; consumers refuse the others. A layout has at most one of email and text. An email layout, one with email set, generates MJML with Liquid for an email template instead of Typst: the exact text is fixed by the reference email generator (pcf/visual/generateEmail.ts) and its goldens, which the renderer renders in CI. In an email layout, expr and linkExpr are Liquid output expressions (a variable or path followed by filters, such as data.total | money), definitions are Liquid ({% assign %} or {% capture %}), show rules may only set a style (no function), page is ignored, and the pagebreak, signature, code and typst blocks are refused, as are an image's caption and a run's footnote; consumers check. A layout without email refuses the email-only blocks and properties. Writers store the layout as compact JSON with only the escapes JSON requires (RFC 8259 minimal escaping, as JSON.stringify writes it, optionally also escaping U+2028, U+2029 and U+0085) and integer-typed properties (level, perRow, widthPct) without a fraction or exponent, which consumers reject otherwise; the size is counted as stored; and consumers reject a layout whose stored form exceeds 1,048,576 UTF-16 code units (Dataverse's max_length), or whose generated body exceeds 1,000,000 UTF-16 code units; a writer that adds default values re-checks the limit before saving. Strings are well-formed Unicode; consumers reject lone surrogates. This contract fixes what a layout means and which layouts are valid; the exact Typst text is fixed by the reference generator (pcf/visual) and its golden tests, which every other generator matches.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "bodyHash",
+    "page",
+    "blocks"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^2\\.[0-9]+(?!\\n)$",
+      "description": "Contract version, major.minor. See versions.json."
+    },
+    "bodyHash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}(?!\\n)$",
+      "description": "Lowercase hex SHA-256 of the body this layout generated, exactly as stored in brc_body: UTF-8, no BOM, LF line endings. The generator emits LF only, and the editor normalises CRLF to LF before comparing. A body with another hash was edited in code after the layout was saved. Visual mode is offered for PDF versions and, from 2.3, email versions (text versions have none yet). A layout is checked when it's opened against the version's batchLayout, the template's scope and the version's data schema (brc_jsonschema: each field's kind, as the field descriptions require). The kind check follows object properties only, and a table's columns from its list's items; a path it can't resolve that way, or a node without a type, passes the check. A field's kind is its schema's type, where number includes integer and an array is a list. A field has a _label when its parent's properties declare <name>_label, or its x-brc type is one the renderer labels (money, date, dateTime, decimal, integer, lookup). A shown field (text runs, pairs, totals, notes, table columns with format label; a raw column shows its string or number value) shows its _label when that is present and not null, otherwise its value when that is a string or number, otherwise nothing (null, an object or a list never reaches the page); a path the check couldn't resolve, or a node without a type, must hold at render a string, a number or null in a table column or a code block, and an array or null as a table's list. An asset field is an object property whose properties are exactly {asset}, as the data schema generator writes it; when the checks fail, Visual mode isn't offered for that version and the body, which is what renders, is untouched. Nothing else is refused or cleared because batchLayout or scope changed."
+    },
+    "page": {
+      "$ref": "#/$defs/pageSetup",
+      "description": "Page setup, generated as the brc.document call that opens the body, unless fromCode. For set-scope templates batchLayout is ignored, as the renderer ignores it: they always generate as perRecord (a brc.document rule opens the body, which runs once) and are never refused or cleared because of batchLayout. For record-scope templates: Visual mode is not offered for continuous versions, because brc.document starts a page per record; consumers refuse them. Label-sheet versions (batchLayout labelSheet, record scope) wrap their blocks in brc.label-cell(theme: theme)[...] instead of brc.document, because the label stock sets the page and brc.document would start a new one; they ignore paper, margins, columns, header, footer and page numbers, but still apply the theme line (accent, font, size), leading and justify, which go inside the label cell."
+    },
+    "email": {
+      "$ref": "#/$defs/emailSetup",
+      "description": "Present for an email template's layout, which it makes an email layout (added in 2.3): see the top description. A card template's layout is an email layout without subject, preview text or footer."
+    },
+    "text": {
+      "$ref": "#/$defs/textSetup",
+      "description": "Present for a Markdown text template's layout, which it makes a Markdown layout (added in 2.5): see the top description."
+    },
+    "translations": {
+      "type": "object",
+      "maxProperties": 20,
+      "propertyNames": {
+        "pattern": "^[a-z]{2,3}(?!\\n)$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "maxProperties": 2000,
+        "propertyNames": {
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "additionalProperties": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "The text in that language."
+        },
+        "description": "Translations into one language, keyed by the text exactly as the layout writes it."
+      },
+      "description": "Optional (layout 1.1). The layout's literal text in other languages, keyed by language (the lowercase language part of the recipient's locale, as the prelude's theme.lang holds it: fr for fr-CA), then by the text exactly as stored in the layout, before any processing (whitespace, quotes and dashes included). What can be translated: every label and title (header meta labels, field-pair, table-column, totals and party labels or titles, section and notes titles, a table's empty text, signature names) and the text of every inline run (header titles, headings, text blocks, page footer). A run's text over 2,000 characters can't be a key and is never translated. When the recipient's language has an entry for a string, the generator uses the translation in its place and processes it exactly as it would the text it replaces: a label stays an escaped Typst string; a run's translation goes through the inline-run text rules and keeps the run's bold, italic and link. Otherwise the text as written. Fields' values are never translated: the renderer already formats them for the recipient. The generator emits the lookup on theme.lang once, before the body's brc.document call (or brc.label-cell for label sheets) so the footer can use it; changing a translation changes the body and its bodyHash. The exact Typst is fixed by the reference generator and its goldens, as for the rest of the layout."
+    },
+    "definitions": {
+      "type": "array",
+      "maxItems": 100,
+      "description": "Typst written once before the page rule, in order, verbatim: #let bindings, @local imports and any other preamble the author keeps. The editor lists them by the name each #let binds. Like a typst block, they run as written; the renderer's sandbox still applies (no network, @local packages only).",
+      "items": {
+        "$ref": "#/$defs/definition"
+      }
+    },
+    "shows": {
+      "type": "array",
+      "maxItems": 50,
+      "description": "Show rules, emitted in order after the page rule (inside the label cell for label sheets), so they restyle the whole body.",
+      "items": {
+        "$ref": "#/$defs/showRule"
+      }
+    },
+    "blocks": {
+      "type": "array",
+      "maxItems": 500,
+      "description": "Top-level blocks, in page order.",
+      "items": {
+        "$ref": "#/$defs/block"
+      }
+    }
+  },
+  "$defs": {
+    "snippetArg": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "maxProperties": 1,
+      "description": "One value a snippet block passes: text, written as a Liquid string (without double quotes or backslashes; consumers check), or a field of the email's data. Added in 2.7.",
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 4000,
+          "description": "Literal text, passed as written."
+        },
+        "field": {
+          "$ref": "#/$defs/fieldPath",
+          "description": "A field of the email's data, passed as its value."
+        }
+      }
+    },
+    "fieldPath": {
+      "type": "string",
+      "pattern": "^(?!data\\.)[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*(?!\\n)$",
+      "maxLength": 300,
+      "description": "Dotted path into data, without the data. prefix: name, primaryContact.fullname. The generator reads it with brc.field, so a segment named like a Typst keyword is safe."
+    },
+    "pageSetup": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Page setup.",
+      "properties": {
+        "paper": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "a4",
+            "a5",
+            "a3",
+            "us-letter",
+            "us-legal"
+          ],
+          "default": "auto",
+          "description": "auto keeps the brc theme's paper (US Letter unless the theme sets another)."
+        },
+        "marginMm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 60,
+          "description": "Page margin on every side, in millimetres. Absent or null: the theme's. 0 is a real, zero margin."
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}(?!\\n)$",
+          "description": "Accent colour for headings: overrides the theme's primary, generated with font and sizePt in one theme line before the page rule: #let theme = theme + (primary: rgb(\"#rrggbb\")). Absent: the theme's."
+        },
+        "marginsMm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "top",
+            "right",
+            "bottom",
+            "left"
+          ],
+          "description": "Margins per side in millimetres; wins over marginMm.",
+          "properties": {
+            "top": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60,
+              "description": "Top margin."
+            },
+            "right": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60,
+              "description": "Right margin."
+            },
+            "bottom": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60,
+              "description": "Bottom margin."
+            },
+            "left": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 60,
+              "description": "Left margin."
+            }
+          }
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "default": 1,
+          "description": "Text columns on every page (brc.document's columns)."
+        },
+        "gutterMm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30,
+          "description": "Space between columns in millimetres; absent: Typst's default."
+        },
+        "font": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[^\\r\\n]*(?!\\n)$",
+          "description": "The body font family, generated in the theme line before the page rule (#let theme = theme + (font: ...)). Absent: the theme's."
+        },
+        "sizePt": {
+          "type": "number",
+          "minimum": 6,
+          "maximum": 36,
+          "description": "The body text size in points, in the same theme line. Absent: the theme's."
+        },
+        "leadingEm": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 3,
+          "description": "Space between lines in em, generated as set par(leading: ...). Absent: Typst's default."
+        },
+        "justify": {
+          "type": "boolean",
+          "default": false,
+          "description": "Justified paragraphs (set par(justify: true))."
+        },
+        "pageNumbers": {
+          "type": "boolean",
+          "default": true,
+          "description": "\"Page x of y\" in the footer's right slot. false leaves the right slot to footer.right."
+        },
+        "header": {
+          "$ref": "#/$defs/slots",
+          "description": "Running header on every page (brc.document's header, brc.slots)."
+        },
+        "footer": {
+          "$ref": "#/$defs/slots",
+          "description": "Footer slots (brc.footer). The right slot shows \"Page x of y\" unless pageNumbers is false."
+        },
+        "fromCode": {
+          "type": "boolean",
+          "default": false,
+          "description": "The page is set up by the layout's first block: a typst block Convert kept from a hand-written body, with its own brc.document rule (or label-cell wrapper). The generator then emits no accent line, page rule or label-cell wrapper; every other page setting is absent or default (paper auto, marginMm null, pageNumbers true, empty header and footer), and consumers reject other values while fromCode is set; and the first block stays a typst block in first place (consumers reject anything else). Blocks after it follow the kept code as written: they are outside any wrapper it opens as a call (such as #brc.document(...)[...]). In record-scope label-sheet versions a fromCode layout has only that one block, because anything after a full-height label-cell is clipped. Removing the first block turns fromCode off."
+        }
+      }
+    },
+    "inlineRun": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A run of text, a data field, an expression or a footnote. Exactly one of text, field, expr and note is set (consumers check; generators ignore oneOf). Marks apply to text, fields and expressions.",
+      "properties": {
+        "text": {
+          "type": "string",
+          "maxLength": 10000,
+          "description": "Literal text, escaped for Typst markup when generated. Every markup character prints as typed (including -, ~, / and *), except that straight quotes become the typographic quotes of the document's language (Typst smart quotes) and ... becomes an ellipsis and a block's leading and trailing spaces are trimmed; runs of spaces collapse to one. Newlines are handled within each run: in text blocks a newline is a line break and a blank line (two newlines, with only spaces or tabs between) starts a new paragraph; in headings, titles, footers and signature names newlines become spaces. CRLF and a lone CR count as a newline."
+        },
+        "field": {
+          "$ref": "#/$defs/fieldPath",
+          "description": "A data field shown as text, never as markup; its formatted _label is used when the data has one. Only string or number fields, or fields with a _label: never a nested record or a list; a lookup shows its _label. Inside a bound table's body row or a bound list's item the path is read from the current item (item), elsewhere from data."
+        },
+        "expr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "^[^\\r\\n]*(?!\\n)$",
+          "description": "A Typst expression evaluated at render, with data, item (in a bound row or list item), theme and brc in scope, such as item.quantity * item.priceperunit. Shown as its value (strings as text, never markup), or formatted by format. Same trust as a typst block: it runs as written."
+        },
+        "note": {
+          "type": "array",
+          "maxItems": 200,
+          "description": "A footnote: its marker goes here and its text, these runs, at the page foot (#footnote[...]). Runs inside a note can't hold a note.",
+          "items": {
+            "$ref": "#/$defs/inlineRun"
+          }
+        },
+        "format": {
+          "$ref": "#/$defs/fieldFormat",
+          "description": "How a field or expression shows its value; ignored on text and notes."
+        },
+        "bold": {
+          "type": "boolean",
+          "default": false,
+          "description": "Bold."
+        },
+        "italic": {
+          "type": "boolean",
+          "default": false,
+          "description": "Italic."
+        },
+        "strike": {
+          "type": "boolean",
+          "default": false,
+          "description": "Struck through."
+        },
+        "underline": {
+          "type": "boolean",
+          "default": false,
+          "description": "Underlined."
+        },
+        "code": {
+          "type": "boolean",
+          "default": false,
+          "description": "Monospaced inline code: a text run is shown as raw text; ignored on fields and expressions."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}(?!\\n)$",
+          "description": "Text colour."
+        },
+        "highlight": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}(?!\\n)$",
+          "description": "Highlight (background) colour."
+        },
+        "link": {
+          "type": "string",
+          "maxLength": 2000,
+          "pattern": "^(https?://|mailto:)[!#-\\[\\]-~]*(?!\\n)$",
+          "description": "Makes the run a link to this URL: printable ASCII only, without spaces, quotes or backslashes. Emitted as an escaped Typst string. At most one of link, linkField and linkExpr is set (consumers check)."
+        },
+        "linkField": {
+          "$ref": "#/$defs/fieldPath",
+          "description": "Makes the run a link to the URL this field holds, read like the run's own field (from item inside a bound row or list item, else from data). At render the link applies only when the value is a string starting with http://, https:// or mailto:; otherwise the run shows as plain text. Added in 2.1."
+        },
+        "linkExpr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "^[^\\r\\n]*(?!\\n)$",
+          "description": "Makes the run a link to the URL this Typst expression evaluates to (scope as for expr). The same render rule as linkField applies. Added in 2.1."
+        }
+      }
+    },
+    "fieldPair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "field"
+      ],
+      "description": "A label shown beside a field's value.",
+      "properties": {
+        "label": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Label text. Emitted as an escaped Typst string."
+        },
+        "field": {
+          "$ref": "#/$defs/fieldPath",
+          "description": "The value's field. Its formatted _label is used when the data has one. Only string or number fields, or fields with a _label."
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "label",
+            "date"
+          ],
+          "default": "label",
+          "description": "Optional (layout 1.1). How the value shows: label or date, as for fieldFormat. Money and numbers come formatted in the field's _label."
+        }
+      }
+    },
+    "fieldFormat": {
+      "type": "string",
+      "enum": [
+        "label",
+        "date",
+        "money",
+        "num",
+        "raw"
+      ],
+      "default": "label",
+      "description": "label (default) shows the field's formatted _label, as described for the field. date shows a date or date-time field as the date alone, without the time, formatted for the recipient's locale and time zone in the locale's long style (brc.date with time: false, so a date-time first moves to the document's time zone); it reads the raw value, takes only date or dateTime fields (consumers check against the data schema), and shows nothing for null or text that isn't a date. money and num format the raw value (or an expression's value) with brc.money and brc.num for the recipient's locale. raw shows the raw value as text (brc.text-of), never the _label. An expression without a format is shown as it evaluates."
+    },
+    "tableColumn": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One column of a table block: its width and default alignment.",
+      "properties": {
+        "width": {
+          "type": "string",
+          "pattern": "^(auto|[0-9]{1,4}(\\.[0-9]{1,2})?(fr|mm|%|px))(?!\\n)$",
+          "default": "auto",
+          "description": "auto, a fraction such as 1fr, millimetres or a percentage; px in email layouts, where fr and mm are refused (added in 2.3)."
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "default": "left",
+          "description": "Alignment of the column's cells."
+        },
+        "hideOnPhone": {
+          "type": "boolean",
+          "default": false,
+          "description": "Email layouts: the column isn't shown on screens narrower than 480 px (added in 2.3)."
+        }
+      }
+    },
+    "totalLine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "field"
+      ],
+      "description": "One line of a totals block.",
+      "properties": {
+        "label": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Label text. Emitted as an escaped Typst string."
+        },
+        "field": {
+          "$ref": "#/$defs/fieldPath",
+          "description": "Amount field. Its formatted _label is used when the data has one. Only string or number fields, or fields with a _label."
+        },
+        "total": {
+          "type": "boolean",
+          "default": false,
+          "description": "The emphasised grand total, drawn last below a rule whatever its position in lines. At most one line should set it; consumers check."
+        }
+      }
+    },
+    "block": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind"
+      ],
+      "description": "One block. kind says which of the optional properties apply; an empty title, content or run array generates the same as an absent one; consumers ignore the others, including blocks nested in them, which are not checked beyond the schema (a C# round trip writes their defaults) and check the ones that apply. Required by kind: table needs columns; parties needs parties; notes and when need field; typst needs source. image needs exactly one of field and asset, code exactly one of field and expr, header at most one of logo and asset (consumers check).",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "table"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "columns"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "notes",
+                  "when"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "field"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "typst"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "source"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "parties"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "parties"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "liquid"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "source"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "snippet"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "key"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,40}(?!\\n)$",
+          "description": "Stable id, unique among the layout's blocks that apply (consumers reject duplicates; ignored nested blocks are not checked); the editor's source map and selection use it."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "header",
+            "heading",
+            "text",
+            "list",
+            "fields",
+            "table",
+            "address",
+            "parties",
+            "totals",
+            "notes",
+            "image",
+            "code",
+            "signature",
+            "section",
+            "columns",
+            "when",
+            "pagebreak",
+            "colbreak",
+            "typst",
+            "button",
+            "divider",
+            "spacer",
+            "liquid",
+            "snippet",
+            "content",
+            "quote",
+            "codeblock",
+            "rule",
+            "prompt",
+            "conversation"
+          ],
+          "description": "header: title, logo or asset (added in 2.2), meta. heading: content, level, align; generated as = markup, which brc.document (and brc.label-cell) styles: bold, in the theme's primary colour, level 1 largest, level 3 smallest. text: content and paragraph settings (align, sizePt, indentMm, spaceBeforePt, spaceAfterPt, leadingEm). list: style, and either items (layout-only) or list and item (one item per list entry). fields: pairs, perRow. table: columns, head, rows, foot, style, caption, empty, and list for a bound table, whose single body row repeats once per list entry with item in scope. address: field, prefix, showName. parties: parties (up to three, side by side). totals: lines. notes: field, title. image: field or asset, widthPct, align, border, caption. code: field or expr, symbology, sizeMm. signature: names, date. section: title, blocks. columns: count, gutterMm, widths, blocks (the blocks flow in that many columns; with widths, colbreak blocks split them into the columns, in order). colbreak: none; only directly inside a columns block, at most count - 1 of them (consumers reject others); without widths the blocks after it start the next column (added in 2.1). when: field, blocks; the blocks show only when the field has a value: absent, null, an empty string, an empty list, an empty object, false and 0 all hide them. pagebreak: none; top level only, or inside a chain of whens that starts at the top level, and never in label-sheet versions, because Typst refuses page breaks inside containers; consumers reject it elsewhere. typst: source. Email layouts only (added in 2.3): button: content (its label), url, fill, textColor, align, fullWidthOnPhone. divider: fill (its colour; absent: a light rule). spacer: heightPx. liquid: source, Liquid with MJML or HTML (email) or Markdown (text), kept verbatim, the counterpart of typst. snippet: key, args; generated as {% render 'key', name: value %}, placed in the current column; the snippet renders at its newest published version (added in 2.7). content: none; a Layout-role template's place for each email's own content, generated as {{ content }} between the layout's sections; exactly one, at the top level, and only in a layout (consumers check; added in 2.7). Markdown layouts only (added in 2.5): quote: content. codeblock: language, content (written as is inside a fenced block). rule: none. prompt: a section of a prompt: preset, title, showTitle, wrap, tag, tokenBudget, blocks; its content is cut to the budget and, wrapped in tags, can't close them. conversation: list, order, last, whoField, whoLabels, timeField, textField, html, perMessageTokens, empty: one turn per list entry, each message fenced."
+        },
+        "title": {
+          "type": "array",
+          "maxItems": 50,
+          "description": "header and section: title text. notes: its heading.",
+          "items": {
+            "$ref": "#/$defs/inlineRun"
+          }
+        },
+        "content": {
+          "type": "array",
+          "maxItems": 2000,
+          "description": "heading and text: the text.",
+          "items": {
+            "$ref": "#/$defs/inlineRun"
+          }
+        },
+        "sizePt": {
+          "type": "number",
+          "minimum": 4,
+          "maximum": 96,
+          "description": "text: text size in points."
+        },
+        "indentMm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "text: left indent in millimetres."
+        },
+        "spaceBeforePt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200,
+          "description": "text: space above in points."
+        },
+        "spaceAfterPt": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200,
+          "description": "text: space below in points."
+        },
+        "leadingEm": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 3,
+          "description": "text: space between lines in em."
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "default": 1,
+          "description": "heading: level."
+        },
+        "logo": {
+          "$ref": "#/$defs/fieldPath",
+          "description": "header: an asset field from the data (an image column the query selects) shown as the logo."
+        },
+        "meta": {
+          "type": "array",
+          "maxItems": 20,
+          "description": "header: label and value pairs on the right.",
+          "items": {
+            "$ref": "#/$defs/fieldPair"
+          }
+        },
+        "pairs": {
+          "type": "array",
+          "maxItems": 100,
+          "description": "fields: label and value pairs.",
+          "items": {
+            "$ref": "#/$defs/fieldPair"
+          }
+        },
+        "style": {
+          "$ref": "#/$defs/tableStyle",
+          "description": "table: how it looks."
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 500,
+          "description": "list (layout-only): one run array per item.",
+          "items": {
+            "type": "array",
+            "maxItems": 200,
+            "description": "One item's text.",
+            "items": {
+              "$ref": "#/$defs/inlineRun"
+            }
+          }
+        },
+        "item": {
+          "type": "array",
+          "maxItems": 200,
+          "description": "list (bound): the text of each item, with item in scope.",
+          "items": {
+            "$ref": "#/$defs/inlineRun"
+          }
+        },
+        "listStyle": {
+          "type": "string",
+          "enum": [
+            "bullet",
+            "number",
+            "check"
+          ],
+          "default": "bullet",
+          "description": "list: bullets or numbers; check (Markdown layouts, added in 2.5) writes - [ ] items."
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "description": "table: its columns.",
+          "items": {
+            "$ref": "#/$defs/tableColumn"
+          }
+        },
+        "head": {
+          "type": "array",
+          "maxItems": 5,
+          "description": "table: header rows, repeated on every page.",
+          "items": {
+            "type": "array",
+            "maxItems": 20,
+            "description": "One row: its cells, whose colspans add up to the number of columns (consumers check).",
+            "items": {
+              "$ref": "#/$defs/tableCell"
+            }
+          }
+        },
+        "rows": {
+          "type": "array",
+          "maxItems": 500,
+          "description": "table: body rows. A bound table (list set) has exactly one, the template row, repeated once per list entry; fields in it are read from the entry (item). Consumers check.",
+          "items": {
+            "type": "array",
+            "maxItems": 20,
+            "description": "One row: its cells, whose colspans add up to the number of columns (consumers check).",
+            "items": {
+              "$ref": "#/$defs/tableCell"
+            }
+          }
+        },
+        "foot": {
+          "type": "array",
+          "maxItems": 5,
+          "description": "table: footer rows, after the body; fields in them are read from data.",
+          "items": {
+            "type": "array",
+            "maxItems": 20,
+            "description": "One row: its cells, whose colspans add up to the number of columns (consumers check).",
+            "items": {
+              "$ref": "#/$defs/tableCell"
+            }
+          }
+        },
+        "caption": {
+          "type": "array",
+          "maxItems": 50,
+          "description": "table and image: a caption; the block is then generated as a #figure.",
+          "items": {
+            "$ref": "#/$defs/inlineRun"
+          }
+        },
+        "rawArgs": {
+          "type": "string",
+          "maxLength": 5000,
+          "pattern": "^[^\\r]*(?!\\n)$",
+          "description": "table: named arguments of an imported #table(...) the editor doesn't model (such as stroke: none, inset: 4pt), kept verbatim and written after columns. Same trust as a typst block."
+        },
+        "perRow": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "default": 1,
+          "description": "fields: label and value pairs side by side."
+        },
+        "list": {
+          "$ref": "#/$defs/fieldPath",
+          "description": "table and list: the list field, such as contacts, that makes it bound. It must be a list (an array); consumers reject a list that resolves to another kind."
+        },
+        "empty": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "table and list (bound): when the list is absent, none or empty, this text replaces the block. Emitted as an escaped Typst string; an empty string is the same as an absent one."
+        },
+        "field": {
+          "$ref": "#/$defs/fieldPath",
+          "description": "address (absent for the record itself), notes, image (an asset field; or asset for a template asset), code (or expr) and when: the field. code passes the raw value, never the _label, to brc.qr or brc.barcode unconverted (null or empty shows nothing), and takes only a string or number field; notes shows it as a shown field, and takes only string or number fields, or fields with a _label; when tests the raw value; address reads the raw record. In set-scope templates the body runs once over the whole data object ({records: [...]}), so paths are read from it; address and parties blocks can't reach a single record there, and consumers reject them in set-scope templates."
+        },
+        "prefix": {
+          "type": "string",
+          "pattern": "^([A-Za-z0-9_]*_)?(?!\\n)$",
+          "default": "address1_",
+          "description": "address: the address columns' prefix; an empty string for unprefixed columns."
+        },
+        "showName": {
+          "type": "boolean",
+          "default": true,
+          "description": "address: show the party's name line."
+        },
+        "parties": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "description": "parties: titled addresses side by side, such as Bill to and Ship to.",
+          "items": {
+            "$ref": "#/$defs/party"
+          }
+        },
+        "lines": {
+          "type": "array",
+          "maxItems": 30,
+          "description": "totals: the lines.",
+          "items": {
+            "$ref": "#/$defs/totalLine"
+          }
+        },
+        "widthPct": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 100,
+          "default": 40,
+          "description": "image: width as a percentage of the text width."
+        },
+        "asset": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,99}(?!\\n)$",
+          "description": "image, and header's logo (added in 2.2): a template asset's key (the Assets table), sent with every render of the template."
+        },
+        "border": {
+          "type": "boolean",
+          "default": false,
+          "description": "image: a thin rule around the picture."
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "left",
+            "center",
+            "right",
+            "justify"
+          ],
+          "description": "text and heading: paragraph alignment (justify: justified); image: placement (left by default; justify is not allowed, consumers check)."
+        },
+        "symbology": {
+          "type": "string",
+          "enum": [
+            "qr",
+            "datamatrix",
+            "code128",
+            "code39",
+            "ean13",
+            "upca"
+          ],
+          "default": "qr",
+          "description": "code: which code."
+        },
+        "expr": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "^[^\\r\\n]*(?!\\n)$",
+          "description": "code: a Typst expression for the code's value, with data and theme in scope (instead of field). In an email layout, a Liquid output expression instead."
+        },
+        "sizeMm": {
+          "type": "number",
+          "minimum": 5,
+          "maximum": 200,
+          "description": "code: a QR or Data Matrix code's size, or a barcode's height, in millimetres."
+        },
+        "names": {
+          "type": "array",
+          "maxItems": 4,
+          "description": "signature: the name under each line, literal text or a field.",
+          "items": {
+            "$ref": "#/$defs/inlineRun"
+          }
+        },
+        "date": {
+          "type": "boolean",
+          "default": true,
+          "description": "signature: a date line beside each signature."
+        },
+        "blocks": {
+          "type": "array",
+          "maxItems": 500,
+          "description": "section, columns and when: the blocks inside. They nest at most 8 deep (a top-level section, columns or when is depth 1); consumers reject deeper layouts. columns go at the top level or inside a section or when, never inside other columns and never in label-sheet versions.",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 200000,
+          "pattern": "^[^\\r]*(?!\\n)$",
+          "description": "typst: Typst code kept verbatim, LF line endings only. The escape hatch, and what Convert puts a hand-written body into: Convert keeps the whole body as one typst block, first in the layout, with CRLF and a lone CR turned into LF and one leading U+FEFF dropped, and nothing else changed, and sets page.fromCode, so the body renders as before apart from a dropped leading U+FEFF (which made a first line such as = Title render as plain text). Convert runs on drafts where Visual mode is offered, and is refused for a body that, after that normalisation, is longer than 200000 code points (the schema's maxLength), one that isn't well-formed Unicode, or one whose layout would exceed the stored size limit; otherwise it never refuses a body for its content. Convert saves the body it generates to brc_body with the layout, so the two match. Top-level blocks share one scope, so #let, #set and #show in a typst block apply to the blocks after it; inside a section or when, they apply up to the end of that section or when. liquid (email layouts, added in 2.3): Liquid with MJML or HTML, LF line endings, kept verbatim in the body; it runs as written."
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 3,
+          "default": 2,
+          "description": "columns: how many."
+        },
+        "gutterMm": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 30,
+          "description": "columns: space between them in millimetres."
+        },
+        "widths": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "description": "columns: each column's width, as many as count (consumers check): auto, a fraction such as 1fr, millimetres or a percentage. Absent, the columns are equal and the blocks flow from one to the next. Added in 2.1.",
+          "items": {
+            "type": "string",
+            "pattern": "^(auto|[0-9]{1,4}(\\.[0-9]{1,2})?(fr|mm|%|px))(?!\\n)$"
+          }
+        },
+        "url": {
+          "type": "array",
+          "maxItems": 50,
+          "description": "button: where it links. image (email layouts): a picture on a public website. Text, fields and expressions only, without marks; the address must start with https:// (or mailto: for a button), or be one field or expression, which shows nothing when its value isn't such an address at render. Fields inside a longer address are URL-encoded. Added in 2.3.",
+          "items": {
+            "$ref": "#/$defs/inlineRun"
+          }
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "image and header (email layouts): the picture's or logo's alternative text, which mail apps show instead of the picture and the plain-text part uses; required on every email picture (consumers check). Added in 2.3."
+        },
+        "fill": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}(?!\\n)$",
+          "description": "button: its colour (absent: the accent). divider: the rule's colour. Added in 2.3."
+        },
+        "textColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}(?!\\n)$",
+          "description": "button: its label's colour (absent: white). Added in 2.3."
+        },
+        "fullWidthOnPhone": {
+          "type": "boolean",
+          "default": false,
+          "description": "button and image (email layouts): full width on screens narrower than 480 px. Added in 2.3."
+        },
+        "heightPx": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 200,
+          "default": 24,
+          "description": "spacer: its height in pixels. Added in 2.3."
+        },
+        "stackOnPhone": {
+          "type": "boolean",
+          "default": false,
+          "description": "table (email layouts): each row's cells stack on screens narrower than 480 px. Added in 2.3."
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_+.#-]{0,30}(?!\\n)$",
+          "description": "codeblock: the fence's language, such as json; empty or absent: none. Added in 2.5."
+        },
+        "preset": {
+          "type": "string",
+          "enum": ["instructions", "context", "record", "conversation", "examples", "output", "related", "custom"],
+          "description": "prompt: which preset the section started from; the editor's label for it. Added in 2.5."
+        },
+        "showTitle": {
+          "type": "boolean",
+          "default": true,
+          "description": "prompt: write the title as a ## heading before the section. Added in 2.5."
+        },
+        "wrap": {
+          "type": "string",
+          "enum": ["tags", "fence", "none"],
+          "description": "prompt: wrap the content in <tag>…</tag>, a fenced block or nothing; absent: the text setup's tagStyle (xml: tags). Added in 2.5."
+        },
+        "tag": {
+          "type": "string",
+          "pattern": "^[a-z_]{1,40}(?!\\n)$",
+          "description": "prompt: the tag name for wrap tags; absent: one made from the title. Added in 2.5."
+        },
+        "tokenBudget": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "description": "prompt: the content's budget in tokens; longer content is cut at a line break before it and ends with …. Added in 2.5."
+        },
+        "order": {
+          "type": "string",
+          "enum": ["oldest", "newest"],
+          "default": "oldest",
+          "description": "conversation: message order. With timeField the list is sorted by it; without, oldest is the list's own order. Added in 2.5."
+        },
+        "last": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200,
+          "description": "conversation: keep only the latest this many messages; absent: all. Added in 2.5."
+        },
+        "whoField": {
+          "$ref": "#/$defs/fieldPath",
+          "description": "conversation: the item field that says who wrote a message, such as directioncode. Added in 2.5."
+        },
+        "whoLabels": {
+          "type": "object",
+          "maxProperties": 20,
+          "propertyNames": { "maxLength": 100 },
+          "additionalProperties": { "type": "string", "maxLength": 100 },
+          "description": "conversation: whoField's value (as text: true, false, 100000001, Jane) to the label written, such as Agent; a value not listed writes the value. Added in 2.5."
+        },
+        "timeField": {
+          "$ref": "#/$defs/fieldPath",
+          "description": "conversation: the item field with each message's date and time, written with the datetime filter and used to order them. Added in 2.5."
+        },
+        "textField": {
+          "$ref": "#/$defs/fieldPath",
+          "description": "conversation: the item field with the message text. Required for a conversation (consumers check). Added in 2.5."
+        },
+        "html": {
+          "type": "boolean",
+          "default": false,
+          "description": "conversation: the text is HTML (an email body): strip_html makes it plain text first. Added in 2.5."
+        },
+        "perMessageTokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000,
+          "description": "conversation: each message is cut to this many tokens. Added in 2.5."
+        },
+        "cached": {
+          "type": "boolean",
+          "default": false,
+          "description": "prompt: part of the prompt's cacheable start, which the renderer returns apart (render-response text.cacheable) so a caller can mark it for a model's prompt cache. Cached sections are top-level and come before every other block (consumers check); anything may be inside, but what changes between calls for the same record (a conversation, Liquid code, an expression) misses the cache. The generator writes {% cache_break %} after the last one. Added in 2.6."
+        },
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{0,99}(?!\\n)$",
+          "description": "snippet: the Snippet-role template's key, as {% render %} names it. Added in 2.7."
+        },
+        "args": {
+          "type": "object",
+          "maxProperties": 50,
+          "propertyNames": {
+            "pattern": "^[A-Za-z_][A-Za-z0-9_-]{0,63}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/snippetArg"
+          },
+          "description": "snippet: the values passed, by parameter name (not data or lang; consumers check), each literal text or a field of the email's data. Added in 2.7."
+        },
+        "cssClass": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^[A-Za-z_][A-Za-z0-9_-]*( [A-Za-z_][A-Za-z0-9_-]*)*(?!\\n)$",
+          "description": "Email layouts: CSS class names, separated by single spaces, that the email's css styles; generated as the element's css-class. On every block that writes MJML elements (not when, liquid or colbreak); a section's applies to its title, a columns block's to its row of columns. Names starting with brc- are the generator's own (brc-full, brc-hide, brc-stack); consumers reject them here. Added in 2.4."
+        }
+      }
+    },
+    "party": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title"
+      ],
+      "description": "One party of a parties block: a titled address.",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Small heading above the address, such as Bill to. Emitted as an escaped Typst string."
+        },
+        "field": {
+          "$ref": "#/$defs/fieldPath",
+          "description": "The party: a lookup or object in the data. Absent for the record itself."
+        },
+        "prefix": {
+          "type": "string",
+          "pattern": "^([A-Za-z0-9_]*_)?(?!\\n)$",
+          "default": "address1_",
+          "description": "The address columns' prefix; an empty string for unprefixed columns."
+        },
+        "showName": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the party's name line."
+        }
+      }
+    },
+    "definition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source"
+      ],
+      "description": "One preamble entry.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,40}(?!\\n)$",
+          "description": "Stable id, unique among definitions."
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 20000,
+          "pattern": "^[^\\r]*(?!\\n)$",
+          "description": "Typst code, LF line endings, such as #let company = \"Northwind\"."
+        }
+      }
+    },
+    "textStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Text properties a show rule sets, generated as set text(...) (and underline for underline).",
+      "properties": {
+        "font": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "pattern": "^[^\\r\\n]*(?!\\n)$",
+          "description": "Font family, emitted as an escaped Typst string. The renderer falls back to its default font when it lacks the family."
+        },
+        "sizePt": {
+          "type": "number",
+          "minimum": 4,
+          "maximum": 96,
+          "description": "Size in points."
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}(?!\\n)$",
+          "description": "Text colour."
+        },
+        "bold": {
+          "type": "boolean",
+          "description": "true sets bold weight, false regular; absent leaves it."
+        },
+        "italic": {
+          "type": "boolean",
+          "description": "true sets italic, false normal; absent leaves it."
+        },
+        "underline": {
+          "type": "boolean",
+          "description": "true underlines."
+        }
+      }
+    },
+    "showRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "selector"
+      ],
+      "description": "A show rule. Exactly one of set and function applies (consumers check; generators ignore oneOf).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,40}(?!\\n)$",
+          "description": "Stable id, unique among shows."
+        },
+        "selector": {
+          "type": "string",
+          "enum": [
+            "heading",
+            "heading1",
+            "heading2",
+            "heading3",
+            "strong",
+            "emph",
+            "link",
+            "raw",
+            "table",
+            "list",
+            "enum",
+            "custom"
+          ],
+          "description": "What the rule restyles: heading (every level), heading1 to heading3 (heading.where(level: n)), strong, emph, link, raw, table, list, enum, or custom (the custom selector, written as Typst)."
+        },
+        "custom": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^[^\\r\\n]*(?!\\n)$",
+          "description": "selector custom: the selector as Typst, such as raw.where(block: true)."
+        },
+        "set": {
+          "$ref": "#/$defs/textStyle",
+          "description": "Set-style rule: show <selector>: set text(...). On headings only font and italic apply: brc sets their size, weight and colour."
+        },
+        "function": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5000,
+          "pattern": "^[^\\r]*(?!\\n)$",
+          "description": "Function rule, written as Typst after the colon, such as it => underline(it)."
+        }
+      }
+    },
+    "slots": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Left, centre and right text of a running header or footer, each set small and muted (text(size: theme.size * 0.8, fill: theme.muted)[runs]). An empty or absent slot is empty.",
+      "properties": {
+        "left": {
+          "type": "array",
+          "maxItems": 50,
+          "description": "The left slot.",
+          "items": {
+            "$ref": "#/$defs/inlineRun"
+          }
+        },
+        "center": {
+          "type": "array",
+          "maxItems": 50,
+          "description": "The centre slot.",
+          "items": {
+            "$ref": "#/$defs/inlineRun"
+          }
+        },
+        "right": {
+          "type": "array",
+          "maxItems": 50,
+          "description": "The right slot.",
+          "items": {
+            "$ref": "#/$defs/inlineRun"
+          }
+        }
+      }
+    },
+    "tableCell": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "One cell.",
+      "properties": {
+        "content": {
+          "type": "array",
+          "maxItems": 200,
+          "description": "The cell's text, fields and expressions.",
+          "items": {
+            "$ref": "#/$defs/inlineRun"
+          }
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "left",
+            "center",
+            "right"
+          ],
+          "description": "Overrides the column's alignment."
+        },
+        "colspan": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 1,
+          "description": "Columns the cell spans."
+        }
+      }
+    },
+    "tableStyle": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "How the table looks, generated as brc.table-style(theme, ...).",
+      "properties": {
+        "striped": {
+          "type": "boolean",
+          "default": false,
+          "description": "Shades every second body row."
+        },
+        "borders": {
+          "type": "string",
+          "enum": [
+            "horizontal",
+            "all",
+            "none"
+          ],
+          "default": "horizontal",
+          "description": "horizontal: a rule under every row, heavier under the header; all: a rule around every cell; none: no rules."
+        }
+      }
+    },
+    "textSetup": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "A Markdown layout's setup, for prompts sent to a language model (added in 2.5).",
+      "properties": {
+        "tokenBudget": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "description": "The whole prompt's budget in tokens, shown against the last preview's estimate. A guide, not enforced: prompt sections enforce their own."
+        },
+        "tagStyle": {
+          "type": "string",
+          "enum": ["xml", "none"],
+          "default": "xml",
+          "description": "How prompt sections without their own wrap are wrapped: xml in <tag>…</tag>, none not at all."
+        }
+      }
+    },
+    "emailSetup": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "An email layout's setup, in place of the page: the content column, colours, text, and the subject, preview text and footer the generator writes besides the body.",
+      "properties": {
+        "widthPx": {
+          "type": "integer",
+          "minimum": 480,
+          "maximum": 700,
+          "default": 600,
+          "description": "The content column's width in pixels; phones show it full width."
+        },
+        "paddingPx": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60,
+          "default": 24,
+          "description": "Space inside the content column, in pixels."
+        },
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}(?!\\n)$",
+          "default": "#f4f4f4",
+          "description": "The colour around the content column."
+        },
+        "contentBackground": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}(?!\\n)$",
+          "default": "#ffffff",
+          "description": "The content column's colour."
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}(?!\\n)$",
+          "description": "Headings, links, header rules and buttons without their own fill. Absent: #1f3a5f."
+        },
+        "font": {
+          "type": "string",
+          "enum": [
+            "helvetica",
+            "arial",
+            "georgia",
+            "verdana",
+            "trebuchet",
+            "tahoma",
+            "times",
+            "courier",
+            "segoe"
+          ],
+          "default": "helvetica",
+          "description": "A web-safe font stack (mail clients don't load web fonts): helvetica is Helvetica, Arial, sans-serif; the generator writes each name's stack."
+        },
+        "sizePx": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 24,
+          "default": 14,
+          "description": "Body text size in pixels."
+        },
+        "leading": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 2.5,
+          "default": 1.5,
+          "description": "Line height, as a multiple of the text size."
+        },
+        "subject": {
+          "type": "array",
+          "maxItems": 50,
+          "description": "The subject line: text, fields and expressions, without marks or links. The editor saves what it generates to brc_subject.",
+          "items": {
+            "$ref": "#/$defs/inlineRun"
+          }
+        },
+        "subjectHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?!\\n)$",
+          "description": "Lowercase hex SHA-256 of the subject this layout generated, as stored in brc_subject (UTF-8), the same rule as bodyHash."
+        },
+        "preview": {
+          "type": "array",
+          "maxItems": 50,
+          "description": "The preview text mail apps show after the subject: text, fields and expressions, without marks or links.",
+          "items": {
+            "$ref": "#/$defs/inlineRun"
+          }
+        },
+        "footer": {
+          "type": "array",
+          "maxItems": 50,
+          "description": "Blocks below the content column, in small muted text, such as the sender's address and why the recipient gets the email. Absent or empty: no footer.",
+          "items": {
+            "$ref": "#/$defs/block"
+          }
+        },
+        "css": {
+          "type": "string",
+          "maxLength": 20000,
+          "description": "The email's own CSS, written verbatim into the head's <mj-style> after Visual email's defaults, so its rules win. The renderer copies the rules onto each element (keeping the <style> for @media rules). Plain CSS, not Liquid: consumers reject {{, {%, < and ]]> (MJML can't read them in a style, and </ would close the style) and @import (emails can't load files). Added in 2.4."
+        }
+      }
+    }
+  }
+}

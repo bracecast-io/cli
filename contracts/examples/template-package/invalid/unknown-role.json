@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.6",
+  "key": "brand-button",
+  "name": "Brand button",
+  "outputType": "email",
+  "role": "partial",
+  "binding": {
+    "mode": "unbound"
+  },
+  "versions": [
+    {
+      "version": 1,
+      "status": "published",
+      "body": "body.liquid",
+      "sampleData": "sample-data.json",
+      "schema": "schema.json",
+      "batchLayout": "perRecord",
+      "locale": {
+        "kind": "fixed",
+        "value": "en-US"
+      },
+      "timeZone": {
+        "kind": "fixed",
+        "value": "America/Toronto"
+      },
+      "engine": {
+        "typst": "0.15.1",
+        "brc": "1.2.0"
+      },
+      "contentHash": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}

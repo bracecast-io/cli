@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0",
+  "key": "case-summary",
+  "name": "Case summary context",
+  "outputType": "text",
+  "textFormat": "markdown",
+  "binding": {
+    "mode": "unbound"
+  },
+  "versions": [
+    {
+      "version": 1,
+      "status": "draft",
+      "body": "body.md",
+      "schema": "schema.json",
+      "sampleData": "sample-data.json",
+      "batchLayout": "continuous",
+      "locale": {
+        "kind": "caller"
+      },
+      "timeZone": {
+        "kind": "caller"
+      },
+      "engine": {
+        "typst": "0.15.1",
+        "brc": "0.1.0"
+      },
+      "aiAssisted": true
+    }
+  ]
+}

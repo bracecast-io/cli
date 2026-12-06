@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "1.1",
+  "root": {
+    "table": "account",
+    "columns": [
+      {
+        "name": "name"
+      },
+      {
+        "name": "accountnumber"
+      },
+      {
+        "name": "industrycode"
+      },
+      {
+        "name": "accountcategorycode"
+      },
+      {
+        "name": "numberofemployees"
+      },
+      {
+        "name": "creditlimit"
+      },
+      {
+        "name": "creditonhold"
+      },
+      {
+        "name": "revenue"
+      },
+      {
+        "name": "address1_line1"
+      },
+      {
+        "name": "address1_city"
+      },
+      {
+        "name": "address1_stateorprovince"
+      },
+      {
+        "name": "address1_postalcode"
+      },
+      {
+        "name": "address1_country"
+      },
+      {
+        "name": "createdon"
+      },
+      {
+        "name": "description"
+      },
+      {
+        "name": "entityimage",
+        "alias": "logo",
+        "asset": {
+          "kind": "entityImage",
+          "variant": "thumbnail"
+        }
+      }
+    ],
+    "lookups": [
+      {
+        "alias": "primaryContact",
+        "column": "primarycontactid",
+        "table": "contact",
+        "columns": [
+          {
+            "name": "fullname"
+          },
+          {
+            "name": "emailaddress1"
+          },
+          {
+            "name": "telephone1"
+          },
+          {
+            "name": "jobtitle"
+          }
+        ]
+      },
+      {
+        "alias": "owner",
+        "column": "ownerid",
+        "table": "systemuser",
+        "columns": [
+          {
+            "name": "fullname"
+          }
+        ]
+      },
+      {
+        "alias": "owner",
+        "column": "ownerid",
+        "table": "team",
+        "columns": [
+          {
+            "name": "name"
+          }
+        ]
+      }
+    ],
+    "lists": [
+      {
+        "alias": "contacts",
+        "table": "contact",
+        "parentColumn": "parentcustomerid",
+        "relationship": "contact_customer_accounts",
+        "top": 500,
+        "columns": [
+          {
+            "name": "fullname"
+          },
+          {
+            "name": "jobtitle"
+          },
+          {
+            "name": "emailaddress1"
+          },
+          {
+            "name": "birthdate"
+          },
+          {
+            "name": "preferredcontactmethodcode"
+          },
+          {
+            "name": "creditlimit"
+          },
+          {
+            "name": "donotemail"
+          }
+        ],
+        "orderBy": [
+          {
+            "column": "lastname"
+          },
+          {
+            "column": "firstname"
+          }
+        ]
+      },
+      {
+        "alias": "openTasks",
+        "table": "task",
+        "parentColumn": "regardingobjectid",
+        "relationship": "Account_Tasks",
+        "top": 50,
+        "columns": [
+          {
+            "name": "subject"
+          },
+          {
+            "name": "scheduledend"
+          },
+          {
+            "name": "prioritycode"
+          }
+        ],
+        "filter": {
+          "type": "and",
+          "conditions": [
+            {
+              "column": "statecode",
+              "operator": "eq",
+              "values": [
+                "0"
+              ]
+            }
+          ]
+        },
+        "orderBy": [
+          {
+            "column": "scheduledend"
+          }
+        ],
+        "lookups": [
+          {
+            "alias": "owner",
+            "column": "ownerid",
+            "table": "systemuser",
+            "columns": [
+              {
+                "name": "fullname"
+              }
+            ]
+          },
+          {
+            "alias": "owner",
+            "column": "ownerid",
+            "table": "team",
+            "columns": [
+              {
+                "name": "name"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

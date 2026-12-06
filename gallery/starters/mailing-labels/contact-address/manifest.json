@@ -1,0 +1,38 @@
+{
+  "binding": {
+    "mode": "bound",
+    "table": "contact"
+  },
+  "category": "mailing-labels",
+  "description": "A mailing label for each selected contact: name and postal address on an Avery 5160 sheet (30 per US Letter page).",
+  "key": "contact-address",
+  "name": "Contact address labels",
+  "outputType": "pdf",
+  "schemaVersion": "1.3",
+  "starterVersion": 2,
+  "versions": [
+    {
+      "batchLayout": "labelSheet",
+      "body": "body.typ",
+      "engine": {
+        "brc": "1.2.0",
+        "typst": "0.15.1"
+      },
+      "labelStock": "avery-5160",
+      "layout": "layout.json",
+      "locale": {
+        "kind": "fixed",
+        "value": "en-US"
+      },
+      "query": "query.json",
+      "sampleData": "sample-data.json",
+      "schema": "schema.json",
+      "status": "draft",
+      "timeZone": {
+        "kind": "fixed",
+        "value": "America/Toronto"
+      },
+      "version": 1
+    }
+  ]
+}

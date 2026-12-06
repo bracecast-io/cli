@@ -1,0 +1,545 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Account",
+  "type": "object",
+  "properties": {
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Link to the record in the app"
+    },
+    "name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Account Name"
+    },
+    "accountnumber": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Account Number"
+    },
+    "industrycode": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Industry",
+      "x-brc": {
+        "type": "optionSet"
+      }
+    },
+    "industrycode_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Industry, formatted"
+    },
+    "accountcategorycode": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Category",
+      "x-brc": {
+        "type": "optionSet"
+      }
+    },
+    "accountcategorycode_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Category, formatted"
+    },
+    "numberofemployees": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Number of Employees",
+      "x-brc": {
+        "type": "integer"
+      }
+    },
+    "numberofemployees_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Number of Employees, formatted"
+    },
+    "creditlimit": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Credit Limit",
+      "x-brc": {
+        "type": "money"
+      }
+    },
+    "creditlimit_currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 4217 currency of creditlimit"
+    },
+    "creditlimit_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Credit Limit, formatted"
+    },
+    "creditonhold": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Credit Hold",
+      "x-brc": {
+        "type": "boolean"
+      }
+    },
+    "creditonhold_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Credit Hold, formatted"
+    },
+    "revenue": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Annual Revenue",
+      "x-brc": {
+        "type": "money"
+      }
+    },
+    "revenue_currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ISO 4217 currency of revenue"
+    },
+    "revenue_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Annual Revenue, formatted"
+    },
+    "address1_line1": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Address 1: Street 1"
+    },
+    "address1_city": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Address 1: City"
+    },
+    "address1_stateorprovince": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Address 1: State/Province"
+    },
+    "address1_postalcode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Address 1: ZIP/Postal Code"
+    },
+    "address1_country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Address 1: Country/Region"
+    },
+    "createdon": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Created On",
+      "x-brc": {
+        "type": "dateTime"
+      }
+    },
+    "createdon_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Created On, formatted"
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Description"
+    },
+    "logo": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "asset": {
+          "type": "string",
+          "description": "Key of the request asset; the bytes are at /assets/<key>."
+        }
+      },
+      "description": "Default Image"
+    },
+    "primaryContact": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Primary Contact",
+      "x-brc": {
+        "type": "lookup"
+      },
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Primary name"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Link to the record in the app"
+        },
+        "fullname": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full Name"
+        },
+        "emailaddress1": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Email"
+        },
+        "telephone1": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Business Phone"
+        },
+        "jobtitle": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Job Title"
+        }
+      }
+    },
+    "primaryContact_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary Contact, formatted"
+    },
+    "owner": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "Owner",
+      "x-brc": {
+        "type": "lookup"
+      },
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Team Name"
+        },
+        "type": {
+          "type": "string",
+          "description": "Logical name of the table the lookup points at"
+        },
+        "url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Link to the record in the app"
+        },
+        "fullname": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Full Name"
+        }
+      }
+    },
+    "owner_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Owner, formatted"
+    },
+    "contacts": {
+      "type": "array",
+      "description": "Contact",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Link to the record in the app"
+          },
+          "fullname": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Full Name"
+          },
+          "jobtitle": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Job Title"
+          },
+          "emailaddress1": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Email"
+          },
+          "birthdate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Birthday",
+            "x-brc": {
+              "type": "date"
+            }
+          },
+          "birthdate_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Birthday, formatted"
+          },
+          "preferredcontactmethodcode": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Preferred Method of Contact",
+            "x-brc": {
+              "type": "optionSet"
+            }
+          },
+          "preferredcontactmethodcode_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Preferred Method of Contact, formatted"
+          },
+          "creditlimit": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Credit Limit",
+            "x-brc": {
+              "type": "money"
+            }
+          },
+          "creditlimit_currency": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "ISO 4217 currency of creditlimit"
+          },
+          "creditlimit_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Credit Limit, formatted"
+          },
+          "donotemail": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Do not allow Emails",
+            "x-brc": {
+              "type": "boolean"
+            }
+          },
+          "donotemail_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Do not allow Emails, formatted"
+          }
+        }
+      }
+    },
+    "openTasks": {
+      "type": "array",
+      "description": "Task",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Link to the record in the app"
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Subject"
+          },
+          "scheduledend": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Due Date",
+            "x-brc": {
+              "type": "dateTime"
+            }
+          },
+          "scheduledend_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Due Date, formatted"
+          },
+          "prioritycode": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Priority",
+            "x-brc": {
+              "type": "optionSet"
+            }
+          },
+          "prioritycode_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Priority, formatted"
+          },
+          "owner": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Owner",
+            "x-brc": {
+              "type": "lookup"
+            },
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Team Name"
+              },
+              "type": {
+                "type": "string",
+                "description": "Logical name of the table the lookup points at"
+              },
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Link to the record in the app"
+              },
+              "fullname": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Full Name"
+              }
+            }
+          },
+          "owner_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Owner, formatted"
+          }
+        }
+      }
+    }
+  }
+}

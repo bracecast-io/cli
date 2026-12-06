@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "2.3",
+  "bodyHash": "5acc67ffb0021be94b9eb58f664def6ca87c08c5fb10e505efc239a4369438ff",
+  "page": {},
+  "email": {
+    "accent": "#1F5F8B",
+    "subject": [
+      {
+        "text": "Update on case "
+      },
+      {
+        "field": "ticketnumber",
+        "format": "raw"
+      }
+    ],
+    "preview": [
+      {
+        "text": "Status: "
+      },
+      {
+        "field": "statuscode"
+      }
+    ],
+    "footer": [
+      {
+        "id": "footer-why",
+        "kind": "text",
+        "content": [
+          {
+            "text": "You receive this email because you contacted our support team."
+          }
+        ]
+      }
+    ],
+    "subjectHash": "01c9d340c6e722d26e214ee2fc1a52b73c34b9acf98619c68a6983fab0cd2b9c"
+  },
+  "translations": {
+    "fr": {
+      "Case ": "Dossier ",
+      "Hello ": "Bonjour ",
+      "Priority": "Priorité",
+      "Opened": "Ouvert le",
+      "Assigned to": "Assigné à",
+      "Status": "Statut",
+      "Updated": "Mis à jour le",
+      "You receive this email because you contacted our support team.": "Vous recevez ce courriel parce que vous avez contacté notre équipe de soutien.",
+      "Update on case ": "Mise à jour du dossier ",
+      "Status: ": "Statut : ",
+      ",\nthere’s an update on your case “": ",\nvotre dossier « ",
+      "”.": " » a été mis à jour.",
+      "Have something to add? Reply to this email and keep the case number in the subject.": "Vous avez quelque chose à ajouter? Répondez à ce courriel en gardant le numéro de dossier dans l’objet."
+    }
+  },
+  "blocks": [
+    {
+      "id": "title",
+      "kind": "heading",
+      "level": 1,
+      "content": [
+        {
+          "text": "Case "
+        },
+        {
+          "field": "ticketnumber",
+          "format": "raw"
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "kind": "text",
+      "content": [
+        {
+          "text": "Hello "
+        },
+        {
+          "field": "customer.name"
+        },
+        {
+          "text": ",\nthere’s an update on your case “"
+        },
+        {
+          "field": "title",
+          "format": "raw"
+        },
+        {
+          "text": "”."
+        }
+      ]
+    },
+    {
+      "id": "details",
+      "kind": "fields",
+      "pairs": [
+        {
+          "label": "Status",
+          "field": "statuscode"
+        },
+        {
+          "label": "Priority",
+          "field": "prioritycode"
+        },
+        {
+          "label": "Updated",
+          "field": "modifiedon",
+          "format": "date"
+        },
+        {
+          "label": "Assigned to",
+          "field": "owner.name"
+        }
+      ]
+    },
+    {
+      "id": "reply",
+      "kind": "text",
+      "content": [
+        {
+          "text": "Have something to add? Reply to this email and keep the case number in the subject."
+        }
+      ]
+    }
+  ]
+}

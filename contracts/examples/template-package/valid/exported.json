@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.4",
+  "key": "account-summary",
+  "name": "Account summary",
+  "description": "Account details, contacts and open tasks, exported from contoso-dev.",
+  "outputType": "pdf",
+  "binding": { "mode": "bound", "table": "account" },
+  "starterKey": "account-summary",
+  "starterVersion": 2,
+  "versions": [
+    {
+      "version": 3,
+      "status": "published",
+      "effectiveFrom": "2026-11-01T00:00:00Z",
+      "body": "body.typ",
+      "layout": "layout.json",
+      "query": "query.json",
+      "schema": "schema.json",
+      "sampleData": "sample-data.json",
+      "batchLayout": "perRecord",
+      "locale": { "kind": "field", "value": "language" },
+      "timeZone": { "kind": "fixed", "value": "America/Toronto" },
+      "engine": { "typst": "0.15.1", "brc": "1.2.0" },
+      "contentHash": "3f2a9c1e5d7b4a6c8e0f1d2b3c4a5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d"
+    },
+    {
+      "version": 4,
+      "status": "draft",
+      "body": "v4/body.typ",
+      "layout": "v4/layout.json",
+      "query": "v4/query.json",
+      "schema": "v4/schema.json",
+      "sampleData": "v4/sample-data.json",
+      "batchLayout": "perRecord",
+      "locale": { "kind": "field", "value": "language" },
+      "timeZone": { "kind": "fixed", "value": "America/Toronto" },
+      "engine": { "typst": "0.15.1", "brc": "1.2.0" },
+      "aiAssisted": true,
+      "contentHash": "a1b2c3d4e5f60718293a4b5c6d7e8f9011223344556677889900aabbccddeeff"
+    }
+  ],
+  "assets": [
+    {
+      "key": "company_logo.v2",
+      "file": "assets/company_logo.v2.png",
+      "contentType": "image/png",
+      "sha256": "9b74c9897bac770ffc029102a200c5de3a2c1b4e9f8d7c6b5a4938271605f4e3"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.1",
+  "manifest": {
+    "schemaVersion": "1.4",
+    "key": "account-summary",
+    "name": "Account summary",
+    "outputType": "pdf",
+    "binding": { "mode": "bound", "table": "account" },
+    "versions": [
+      {
+        "version": 1,
+        "status": "draft",
+        "body": "body.typ",
+        "query": "query.json",
+        "schema": "schema.json",
+        "sampleData": "sample-data.json",
+        "batchLayout": "perRecord",
+        "locale": { "kind": "fixed", "value": "en-US" },
+        "timeZone": { "kind": "fixed", "value": "UTC" },
+        "engine": { "typst": "0.15.1", "brc": "1.2.0" }
+      }
+    ]
+  },
+  "files": {
+    "body.typ": "= Hi\n",
+    "query.json": "{}\n",
+    "schema.json": "{}\n",
+    "sample-data.json": "{}\n"
+  },
+  "assets": {
+    "../logo.png": "iVBORw0KGgo="
+  },
+  "labelStocks": []
+}

@@ -1,0 +1,246 @@
+{
+  "schemaVersion": "2.3",
+  "bodyHash": "71c4161ffa6e69544f02d7687f6c7e405ed702adfd8a7f405fa729b010748512",
+  "page": {},
+  "email": {
+    "accent": "#0B6E4F",
+    "subject": [
+      {
+        "text": "Invoice "
+      },
+      {
+        "field": "invoicenumber",
+        "format": "raw"
+      }
+    ],
+    "preview": [
+      {
+        "text": "Total "
+      },
+      {
+        "field": "totalamount"
+      }
+    ],
+    "footer": [
+      {
+        "id": "footer-why",
+        "kind": "text",
+        "content": [
+          {
+            "text": "You receive this email because you have an account with us."
+          }
+        ]
+      }
+    ],
+    "subjectHash": "af745dc8b7bcde138aa89ce76bf1377702a97f09d753e1fd3132429f45edaadc"
+  },
+  "translations": {
+    "fr": {
+      "Invoice ": "Facture ",
+      "Total ": "Total ",
+      "Hello ": "Bonjour ",
+      ",\nyour invoice dated ": ",\nvotre facture du ",
+      " is attached. Questions? Reply to this email.": " est jointe. Des questions? Répondez à ce courriel.",
+      "Description": "Description",
+      "Qty": "Qté",
+      "Amount": "Montant",
+      "Total": "Total",
+      "No lines.": "Aucune ligne.",
+      "Due ": "À payer le ",
+      "You receive this email because you have an account with us.": "Vous recevez ce courriel parce que vous avez un compte chez nous.",
+      "Discount": "Remise",
+      "Freight": "Transport"
+    }
+  },
+  "blocks": [
+    {
+      "id": "title",
+      "kind": "heading",
+      "level": 1,
+      "content": [
+        {
+          "text": "Invoice "
+        },
+        {
+          "field": "invoicenumber",
+          "format": "raw"
+        }
+      ]
+    },
+    {
+      "id": "hello",
+      "kind": "text",
+      "content": [
+        {
+          "text": "Hello "
+        },
+        {
+          "field": "customer.name"
+        },
+        {
+          "text": ",\nyour invoice dated "
+        },
+        {
+          "field": "createdon",
+          "format": "date"
+        },
+        {
+          "text": " is attached. Questions? Reply to this email."
+        }
+      ]
+    },
+    {
+      "id": "lines",
+      "kind": "table",
+      "list": "lines",
+      "empty": "No lines.",
+      "columns": [
+        {
+          "width": "60%"
+        },
+        {
+          "align": "right",
+          "hideOnPhone": true
+        },
+        {
+          "align": "right"
+        }
+      ],
+      "head": [
+        [
+          {
+            "content": [
+              {
+                "text": "Description"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "Qty"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "text": "Amount"
+              }
+            ]
+          }
+        ]
+      ],
+      "rows": [
+        [
+          {
+            "content": [
+              {
+                "field": "product.name"
+              },
+              {
+                "field": "productdescription"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "field": "quantity",
+                "format": "num"
+              }
+            ]
+          },
+          {
+            "content": [
+              {
+                "field": "extendedamount"
+              }
+            ]
+          }
+        ]
+      ],
+      "foot": [
+        [
+          {
+            "content": [
+              {
+                "text": "Discount"
+              }
+            ],
+            "colspan": 2
+          },
+          {
+            "content": [
+              {
+                "expr": "data.totalamountlessfreight | default: data.totallineitemamount | times: -1 | plus: data.totallineitemamount | money: data.totalamount_currency"
+              }
+            ],
+            "align": "right"
+          }
+        ],
+        [
+          {
+            "content": [
+              {
+                "text": "Freight"
+              }
+            ],
+            "colspan": 2
+          },
+          {
+            "content": [
+              {
+                "field": "freightamount"
+              }
+            ],
+            "align": "right"
+          }
+        ],
+        [
+          {
+            "content": [
+              {
+                "text": "Total"
+              }
+            ],
+            "colspan": 2
+          },
+          {
+            "content": [
+              {
+                "field": "totalamount"
+              }
+            ],
+            "align": "right"
+          }
+        ]
+      ],
+      "style": {
+        "borders": "horizontal"
+      }
+    },
+    {
+      "id": "due",
+      "kind": "when",
+      "field": "duedate",
+      "blocks": [
+        {
+          "id": "due-text",
+          "kind": "text",
+          "content": [
+            {
+              "text": "Due ",
+              "bold": true
+            },
+            {
+              "field": "duedate",
+              "format": "date",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

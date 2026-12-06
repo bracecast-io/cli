@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.4",
+  "key": "account-summary",
+  "name": "Account summary",
+  "outputType": "pdf",
+  "binding": { "mode": "bound", "table": "account" },
+  "versions": [
+    {
+      "version": 1,
+      "status": "published",
+      "body": "body.typ",
+      "query": "query.json",
+      "schema": "schema.json",
+      "sampleData": "sample-data.json",
+      "batchLayout": "perRecord",
+      "locale": { "kind": "fixed", "value": "en-US" },
+      "timeZone": { "kind": "fixed", "value": "UTC" },
+      "engine": { "typst": "0.15.1", "brc": "1.2.0" }
+    }
+  ],
+  "assets": [
+    {
+      "key": "logo",
+      "file": "assets/logo.png",
+      "contentType": "image/png",
+      "sha256": "9B74C9897BAC770FFC029102A200C5DE3A2C1B4E9F8D7C6B5A4938271605F4E3"
+    }
+  ]
+}

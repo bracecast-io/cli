@@ -1,0 +1,372 @@
+{
+  "schemaVersion": "2.0",
+  "bodyHash": "a5ef18e633d9bff99b960f12c769ecee151a8dea91e5e29f0cafd363c1ffc5d8",
+  "page": {
+    "footer": {
+      "left": [
+        {
+          "field": "name"
+        }
+      ]
+    }
+  },
+  "translations": {
+    "fr": {
+      "Account summary": "Sommaire du compte",
+      "Account": "Compte",
+      "Customer since": "Client depuis",
+      "Address": "Adresse",
+      "Primary contact": "Contact principal",
+      "Account owner": "Responsable",
+      "Profile": "Profil",
+      "Industry": "Secteur",
+      "Category": "Catégorie",
+      "Employees": "Employés",
+      "Credit limit": "Limite de crédit",
+      "Credit hold": "Crédit suspendu",
+      "Annual revenue": "Chiffre d’affaires",
+      "Name": "Nom",
+      "Job title": "Fonction",
+      "Email": "Courriel",
+      "Birthday": "Anniversaire",
+      "Preferred contact": "Mode préféré",
+      "Open tasks": "Tâches ouvertes",
+      "Subject": "Objet",
+      "Due": "Échéance",
+      "Priority": "Priorité",
+      "None": "Aucune",
+      "Phone": "Téléphone"
+    }
+  },
+  "blocks": [
+    {
+      "id": "header",
+      "kind": "header",
+      "title": [
+        {
+          "text": "Account summary"
+        }
+      ],
+      "logo": "logo",
+      "meta": [
+        {
+          "label": "Account",
+          "field": "accountnumber"
+        },
+        {
+          "label": "Customer since",
+          "field": "createdon",
+          "format": "date"
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "kind": "heading",
+      "level": 2,
+      "content": [
+        {
+          "field": "name"
+        }
+      ]
+    },
+    {
+      "id": "parties",
+      "kind": "parties",
+      "parties": [
+        {
+          "title": "Address",
+          "showName": false
+        },
+        {
+          "title": "Primary contact",
+          "field": "primaryContact"
+        },
+        {
+          "title": "Account owner",
+          "field": "owner"
+        }
+      ]
+    },
+    {
+      "id": "contact-details",
+      "kind": "when",
+      "field": "primaryContact",
+      "blocks": [
+        {
+          "id": "contact-fields",
+          "kind": "fields",
+          "perRow": 2,
+          "pairs": [
+            {
+              "label": "Job title",
+              "field": "primaryContact.jobtitle"
+            },
+            {
+              "label": "Email",
+              "field": "primaryContact.emailaddress1"
+            },
+            {
+              "label": "Phone",
+              "field": "primaryContact.telephone1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "profile",
+      "kind": "section",
+      "title": [
+        {
+          "text": "Profile"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "profile-fields",
+          "kind": "fields",
+          "perRow": 2,
+          "pairs": [
+            {
+              "label": "Industry",
+              "field": "industrycode"
+            },
+            {
+              "label": "Category",
+              "field": "accountcategorycode"
+            },
+            {
+              "label": "Employees",
+              "field": "numberofemployees"
+            },
+            {
+              "label": "Credit limit",
+              "field": "creditlimit"
+            },
+            {
+              "label": "Credit hold",
+              "field": "creditonhold"
+            },
+            {
+              "label": "Annual revenue",
+              "field": "revenue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contacts",
+      "kind": "section",
+      "title": [
+        {
+          "text": "Contacts"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "contacts-table",
+          "kind": "table",
+          "list": "contacts",
+          "empty": "None",
+          "columns": [
+            {
+              "width": "1fr"
+            },
+            {},
+            {},
+            {},
+            {}
+          ],
+          "head": [
+            [
+              {
+                "content": [
+                  {
+                    "text": "Name",
+                    "bold": true
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "text": "Job title",
+                    "bold": true
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "text": "Email",
+                    "bold": true
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "text": "Birthday",
+                    "bold": true
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "text": "Preferred contact",
+                    "bold": true
+                  }
+                ]
+              }
+            ]
+          ],
+          "rows": [
+            [
+              {
+                "content": [
+                  {
+                    "field": "fullname"
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "field": "jobtitle"
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "field": "emailaddress1"
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "field": "birthdate"
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "field": "preferredcontactmethodcode"
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "kind": "section",
+      "title": [
+        {
+          "text": "Open tasks"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "tasks-table",
+          "kind": "table",
+          "list": "openTasks",
+          "empty": "None",
+          "columns": [
+            {
+              "width": "1fr"
+            },
+            {},
+            {},
+            {}
+          ],
+          "head": [
+            [
+              {
+                "content": [
+                  {
+                    "text": "Subject",
+                    "bold": true
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "text": "Due",
+                    "bold": true
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "text": "Priority",
+                    "bold": true
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "text": "Account owner",
+                    "bold": true
+                  }
+                ]
+              }
+            ]
+          ],
+          "rows": [
+            [
+              {
+                "content": [
+                  {
+                    "field": "subject"
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "field": "scheduledend"
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "field": "prioritycode"
+                  }
+                ]
+              },
+              {
+                "content": [
+                  {
+                    "field": "owner"
+                  }
+                ]
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "kind": "notes",
+      "field": "description",
+      "title": [
+        {
+          "text": "Notes"
+        }
+      ]
+    }
+  ]
+}

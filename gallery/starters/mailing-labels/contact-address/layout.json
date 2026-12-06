@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "2.0",
+  "bodyHash": "b458d2f63b167b67dc7f559783d1c367c4204ec3ed09081fdd561568e5fdd0cb",
+  "page": {},
+  "blocks": [
+    {
+      "id": "name",
+      "kind": "typst",
+      "source": "// The name shrinks to fit one line, so a long name never pushes the address off the label.\n#text(weight: \"bold\", brc.fit(brc.default(brc.field(data, \"fullname\"), \"\")))"
+    },
+    {
+      "id": "address",
+      "kind": "address",
+      "showName": false
+    }
+  ]
+}

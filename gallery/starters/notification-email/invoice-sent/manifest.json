@@ -1,0 +1,38 @@
+{
+  "binding": {
+    "mode": "bound",
+    "table": "invoice"
+  },
+  "category": "notification-email",
+  "description": "Email telling a customer their invoice is ready: the lines, the total and the due date, in English or French. Attach the invoice PDF when you create the email.",
+  "key": "invoice-sent",
+  "name": "Invoice sent",
+  "outputType": "email",
+  "schemaVersion": "1.3",
+  "starterVersion": 2,
+  "versions": [
+    {
+      "batchLayout": "perRecord",
+      "body": "body.liquid",
+      "engine": {
+        "brc": "1.2.0",
+        "typst": "0.15.1"
+      },
+      "layout": "layout.json",
+      "locale": {
+        "kind": "fixed",
+        "value": "en-US"
+      },
+      "query": "query.json",
+      "sampleData": "sample-data.json",
+      "schema": "schema.json",
+      "status": "draft",
+      "subject": "subject.liquid",
+      "timeZone": {
+        "kind": "fixed",
+        "value": "America/Toronto"
+      },
+      "version": 1
+    }
+  ]
+}

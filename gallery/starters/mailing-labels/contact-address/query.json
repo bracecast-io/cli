@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.1",
+  "root": {
+    "table": "contact",
+    "columns": [
+      {
+        "name": "fullname"
+      },
+      {
+        "name": "address1_line1"
+      },
+      {
+        "name": "address1_city"
+      },
+      {
+        "name": "address1_stateorprovince"
+      },
+      {
+        "name": "address1_postalcode"
+      },
+      {
+        "name": "address1_country"
+      }
+    ]
+  }
+}

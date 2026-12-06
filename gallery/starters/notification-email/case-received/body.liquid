@@ -1,0 +1,43 @@
+<mjml>
+  <mj-head>
+    <mj-attributes>
+      <mj-all font-family="Helvetica, Arial, sans-serif" />
+      <mj-text font-size="14px" line-height="1.5" color="#222222" padding="0 0 12px" />
+      <mj-table font-size="13px" padding="0 0 12px" />
+      <mj-image padding="0 0 12px" />
+      <mj-button padding="4px 0 16px" inner-padding="10px 20px" />
+      <mj-class name="brc-footer" font-size="12px" color="#616161" align="center" />
+    </mj-attributes>
+    <mj-style>
+      a { color: #1f5f8b; }
+    </mj-style>
+    <mj-preview>{{ data.title }}</mj-preview>
+  </mj-head>
+  <mj-body background-color="#f4f4f4" width="600px">
+  <mj-wrapper background-color="#ffffff" padding="24px">
+    <mj-section padding="0">
+      <mj-column>
+        <mj-text><h1 style="margin:0;font-size:22px;line-height:1.3;color:#1f5f8b">{% case lang %}{% when "fr" %}Dossier {% else %}Case {% endcase %}{{ data.ticketnumber }}</h1></mj-text>
+        <mj-text>{% case lang %}{% when "fr" %}Bonjour {% else %}Hello {% endcase %}{{ data.customer.name }}{% case lang %}{% when "fr" %},<br>merci de nous avoir contactés. Nous avons ouvert un dossier pour votre demande et vous répondrons bientôt. Gardez le numéro de dossier dans l’objet quand vous répondez.{% else %},<br>thank you for contacting us. We’ve opened a case for your request and will get back to you soon. Keep the case number in the subject when you reply.{% endcase %}</mj-text>
+        <mj-table>
+          <tr><td style="padding:3px 12px 3px 0;color:#616161">{% case lang %}{% when "fr" %}Titre{% else %}Title{% endcase %}</td><td style="padding:3px 16px 3px 0">{{ data.title }}</td></tr>
+          <tr><td style="padding:3px 12px 3px 0;color:#616161">{% case lang %}{% when "fr" %}Priorité{% else %}Priority{% endcase %}</td><td style="padding:3px 16px 3px 0">{{ data.prioritycode_label | default: data.prioritycode }}</td></tr>
+          <tr><td style="padding:3px 12px 3px 0;color:#616161">{% case lang %}{% when "fr" %}Ouvert le{% else %}Opened{% endcase %}</td><td style="padding:3px 16px 3px 0">{{ data.createdon | date }}</td></tr>
+          <tr><td style="padding:3px 12px 3px 0;color:#616161">{% case lang %}{% when "fr" %}Assigné à{% else %}Assigned to{% endcase %}</td><td style="padding:3px 16px 3px 0">{{ data.owner.name }}</td></tr>
+        </mj-table>
+        {% unless data.description == nil or data.description == blank or data.description == false or data.description == 0 %}
+        <mj-text><strong>{% case lang %}{% when "fr" %}Ce que vous nous avez dit{% else %}What you told us{% endcase %}</strong></mj-text>
+        <mj-text>{{ data.description }}</mj-text>
+        {% endunless %}
+      </mj-column>
+    </mj-section>
+  </mj-wrapper>
+  <mj-wrapper padding="16px 24px">
+    <mj-section padding="0">
+      <mj-column>
+        <mj-text mj-class="brc-footer">{% case lang %}{% when "fr" %}Vous recevez ce courriel parce que vous avez contacté notre équipe de soutien.{% else %}You receive this email because you contacted our support team.{% endcase %}</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-wrapper>
+  </mj-body>
+</mjml>

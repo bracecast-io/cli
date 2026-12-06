@@ -1,0 +1,36 @@
+{
+  "binding": {
+    "mode": "unbound"
+  },
+  "category": "notification-email",
+  "description": "Snippet for a call to action: a button in your brand colour with the label and link the email passes it.",
+  "key": "brand-button",
+  "name": "Brand button",
+  "outputType": "email",
+  "role": "snippet",
+  "schemaVersion": "1.6",
+  "starterVersion": 1,
+  "versions": [
+    {
+      "batchLayout": "perRecord",
+      "body": "body.liquid",
+      "engine": {
+        "brc": "1.2.0",
+        "typst": "0.15.1"
+      },
+      "layout": "layout.json",
+      "locale": {
+        "kind": "fixed",
+        "value": "en-US"
+      },
+      "sampleData": "sample-data.json",
+      "schema": "schema.json",
+      "status": "draft",
+      "timeZone": {
+        "kind": "fixed",
+        "value": "America/Toronto"
+      },
+      "version": 1
+    }
+  ]
+}

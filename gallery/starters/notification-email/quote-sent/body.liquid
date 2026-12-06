@@ -1,0 +1,80 @@
+<mjml>
+  <mj-head>
+    <mj-attributes>
+      <mj-all font-family="Helvetica, Arial, sans-serif" />
+      <mj-text font-size="14px" line-height="1.5" color="#222222" padding="0 0 12px" />
+      <mj-table font-size="13px" padding="0 0 12px" />
+      <mj-image padding="0 0 12px" />
+      <mj-button padding="4px 0 16px" inner-padding="10px 20px" />
+      <mj-class name="brc-footer" font-size="12px" color="#616161" align="center" />
+    </mj-attributes>
+    <mj-style>
+      a { color: #0b6e4f; }
+      @media (max-width: 480px) { .brc-hide { display: none !important; } }
+      .summary { background-color: #e6f2ed; border-radius: 8px; }
+      .summary-label div { color: #4a6358 !important; font-size: 12px !important; letter-spacing: 0.06em; text-transform: uppercase; }
+      .summary-value div { color: #0b6e4f !important; font-size: 24px !important; font-weight: bold; line-height: 1.3 !important; }
+      .lines th { background-color: #0b6e4f !important; color: #ffffff; border-bottom: 0 !important; }
+      .lines tr:last-child td { color: #0b6e4f; font-size: 15px; border-bottom: 0 !important; }
+      .contact div { color: #4a6358 !important; }
+      .lines td:last-child, .lines th:last-child { white-space: nowrap; }
+    </mj-style>
+    <mj-preview>{% case lang %}{% when "fr" %}Total {% else %}Total {% endcase %}{{ data.totalamount_label | default: data.totalamount }}</mj-preview>
+  </mj-head>
+  <mj-body background-color="#eef3f1" width="600px">
+  <mj-wrapper background-color="#ffffff" padding="32px">
+    <mj-section padding="0">
+      <mj-column>
+        <mj-table>
+          <tr>
+            <td style="vertical-align:middle;text-align:left"><span style="font-size:22px;font-weight:bold;color:#0b6e4f">{% case lang %}{% when "fr" %}Soumission {% else %}Quote {% endcase %}{{ data.quotenumber }}</span><br><span style="color:#616161;font-size:12px">{% case lang %}{% when "fr" %}Préparée pour{% else %}Prepared for{% endcase %} {{ data.customer.name }}</span></td>
+          </tr>
+        </mj-table>
+        <mj-divider border-color="#0b6e4f" border-width="2px" padding="0 0 16px" />
+        <mj-text>{% case lang %}{% when "fr" %}Bonjour {% else %}Hello {% endcase %}{{ data.customer.name }}{% case lang %}{% when "fr" %},<br>voici notre soumission {% else %},<br>here is our quote {% endcase %}<strong>{{ data.name }}</strong>{% case lang %}{% when "fr" %}. Les lignes et les totaux suivent.{% else %}. The lines and totals are below.{% endcase %}</mj-text>
+      </mj-column>
+    </mj-section>
+    <mj-section padding="0" css-class="summary">
+      <mj-column width="50%" padding="0 8px 0 0">
+        <mj-text padding="16px 0 0px 19px" css-class="summary-label">{% case lang %}{% when "fr" %}Total de la soumission{% else %}Quote total{% endcase %}</mj-text>
+        <mj-text padding="0px 0 16px 19px" css-class="summary-value">{{ data.totalamount_label | default: data.totalamount }}</mj-text>
+      </mj-column>
+      <mj-column width="50%" padding="0 0 0 8px">
+        {% unless data.effectiveto == nil or data.effectiveto == blank or data.effectiveto == false or data.effectiveto == 0 %}
+        <mj-text padding="16px 0 0px 19px" css-class="summary-label">{% case lang %}{% when "fr" %}Valide jusqu’au{% else %}Valid until{% endcase %}</mj-text>
+        <mj-text padding="0px 0 16px 19px" css-class="summary-value">{{ data.effectiveto | date }}</mj-text>
+        {% endunless %}
+      </mj-column>
+    </mj-section>
+    <mj-section padding="0">
+      <mj-column>
+        <mj-spacer height="20px" />
+        {% if data.lines == nil or data.lines == blank %}
+        <mj-text>{% case lang %}{% when "fr" %}Aucune ligne.{% else %}No lines.{% endcase %}</mj-text>
+        {% else %}
+        <mj-table cellpadding="0" width="100%" css-class="lines">
+          <tr><th style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;background-color:#f0f3f7;text-align:left">{% case lang %}{% when "fr" %}Description{% else %}Description{% endcase %}</th><th class="brc-hide" style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;background-color:#f0f3f7;text-align:right">{% case lang %}{% when "fr" %}Qté{% else %}Qty{% endcase %}</th><th class="brc-hide" style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;background-color:#f0f3f7;text-align:right">{% case lang %}{% when "fr" %}Prix unitaire{% else %}Unit price{% endcase %}</th><th style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;background-color:#f0f3f7;text-align:right">{% case lang %}{% when "fr" %}Montant{% else %}Amount{% endcase %}</th></tr>
+          {% for item in data.lines %}
+          <tr style="{% cycle 'lines': '', 'background-color:#f7f9fc' %}"><td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1"><strong>{{ item.product.name }}</strong>{{ item.productdescription }}</td><td class="brc-hide" style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;text-align:right">{{ item.quantity | num }}</td><td class="brc-hide" style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;text-align:right">{{ item.priceperunit_label | default: item.priceperunit }}</td><td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;text-align:right">{{ item.extendedamount_label | default: item.extendedamount }}</td></tr>
+          {% endfor %}
+          <tr><td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold">{% case lang %}{% when "fr" %}Remise{% else %}Discount{% endcase %}</td><td class="brc-hide" style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;text-align:right"></td><td class="brc-hide" style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;text-align:right"></td><td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;text-align:right">{{ data.totalamountlessfreight | default: data.totallineitemamount | times: -1 | plus: data.totallineitemamount | money: data.totalamount_currency }}</td></tr>
+          <tr><td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold">{% case lang %}{% when "fr" %}Transport{% else %}Freight{% endcase %}</td><td class="brc-hide" style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;text-align:right"></td><td class="brc-hide" style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;text-align:right"></td><td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;text-align:right">{{ data.freightamount_label | default: data.freightamount }}</td></tr>
+          <tr><td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold"><strong>{% case lang %}{% when "fr" %}Total{% else %}Total{% endcase %}</strong></td><td class="brc-hide" style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;text-align:right"></td><td class="brc-hide" style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;text-align:right"></td><td style="padding:6px 8px;vertical-align:top;border-bottom:1px solid #d1d1d1;font-weight:bold;text-align:right"><strong>{{ data.totalamount_label | default: data.totalamount }}</strong></td></tr>
+        </mj-table>
+        {% endif %}
+        {% unless data.owner.internalemailaddress == nil or data.owner.internalemailaddress == blank or data.owner.internalemailaddress == false or data.owner.internalemailaddress == 0 %}
+        <mj-button href="{{ data.quotenumber | url_encode | prepend: "?subject=" | prepend: data.owner.internalemailaddress | prepend: "mailto:" | safe_url }}" background-color="#0b6e4f" color="#ffffff" align="center" font-weight="bold" border-radius="4px">{% case lang %}{% when "fr" %}Accepter la soumission{% else %}Accept this quote{% endcase %}</mj-button>
+        <mj-text align="center" css-class="contact">{% case lang %}{% when "fr" %}Des questions? Répondez à ce courriel, ou écrivez à {% else %}Questions? Reply to this email, or write to {% endcase %}{{ data.owner.fullname }}.</mj-text>
+        {% endunless %}
+      </mj-column>
+    </mj-section>
+  </mj-wrapper>
+  <mj-wrapper padding="16px 32px">
+    <mj-section padding="0">
+      <mj-column>
+        <mj-text mj-class="brc-footer">{% case lang %}{% when "fr" %}Vous recevez ce courriel parce que vous nous avez demandé une soumission.{% else %}You receive this email because you asked us for a quote.{% endcase %}</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-wrapper>
+  </mj-body>
+</mjml>

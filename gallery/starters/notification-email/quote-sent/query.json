@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "1.1",
+  "root": {
+    "table": "quote",
+    "columns": [
+      {
+        "name": "quotenumber"
+      },
+      {
+        "name": "name"
+      },
+      {
+        "name": "createdon"
+      },
+      {
+        "name": "effectivefrom"
+      },
+      {
+        "name": "effectiveto"
+      },
+      {
+        "name": "totallineitemamount"
+      },
+      {
+        "name": "totalamountlessfreight"
+      },
+      {
+        "name": "totaltax"
+      },
+      {
+        "name": "freightamount"
+      },
+      {
+        "name": "totalamount"
+      },
+      {
+        "name": "description"
+      }
+    ],
+    "lookups": [
+      {
+        "alias": "customer",
+        "column": "customerid",
+        "table": "account",
+        "columns": [
+          {
+            "name": "name"
+          },
+          {
+            "name": "address1_line1"
+          },
+          {
+            "name": "address1_city"
+          },
+          {
+            "name": "address1_stateorprovince"
+          },
+          {
+            "name": "address1_postalcode"
+          },
+          {
+            "name": "address1_country"
+          }
+        ]
+      },
+      {
+        "alias": "customer",
+        "column": "customerid",
+        "table": "contact",
+        "columns": [
+          {
+            "name": "fullname"
+          },
+          {
+            "name": "address1_line1"
+          },
+          {
+            "name": "address1_city"
+          },
+          {
+            "name": "address1_stateorprovince"
+          },
+          {
+            "name": "address1_postalcode"
+          },
+          {
+            "name": "address1_country"
+          }
+        ]
+      },
+      {
+        "alias": "owner",
+        "column": "ownerid",
+        "table": "systemuser",
+        "columns": [
+          {
+            "name": "fullname"
+          },
+          {
+            "name": "internalemailaddress"
+          }
+        ]
+      }
+    ],
+    "lists": [
+      {
+        "alias": "lines",
+        "table": "quotedetail",
+        "parentColumn": "quoteid",
+        "relationship": "quote_details",
+        "top": 500,
+        "columns": [
+          {
+            "name": "productdescription",
+            "label": false
+          },
+          {
+            "name": "quantity"
+          },
+          {
+            "name": "priceperunit"
+          },
+          {
+            "name": "baseamount"
+          },
+          {
+            "name": "manualdiscountamount"
+          },
+          {
+            "name": "tax"
+          },
+          {
+            "name": "extendedamount"
+          }
+        ],
+        "orderBy": [
+          {
+            "column": "sequencenumber"
+          }
+        ],
+        "lookups": [
+          {
+            "alias": "product",
+            "column": "productid",
+            "table": "product",
+            "columns": [
+              {
+                "name": "name"
+              },
+              {
+                "name": "productnumber"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

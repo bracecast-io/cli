@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "2.3",
+  "bodyHash": "073a99f6a63a7fa2b4ab47fade0113615da03e87fee94d20cab4f05097137093",
+  "page": {},
+  "email": {},
+  "blocks": [
+    {
+      "id": "company",
+      "kind": "text",
+      "align": "center",
+      "sizePt": 9,
+      "content": [
+        {
+          "field": "company.name",
+          "format": "raw",
+          "color": "#616161",
+          "bold": true
+        },
+        {
+          "text": "\n",
+          "color": "#616161"
+        },
+        {
+          "field": "company.address",
+          "format": "raw",
+          "color": "#616161"
+        }
+      ]
+    }
+  ]
+}

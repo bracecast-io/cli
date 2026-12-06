@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "key": "avery-l7160",
+  "name": "Avery L7160 (A4, 21 per sheet)",
+  "source": "https://www.avery.co.uk/template-l7160",
+  "pageWidth": 210,
+  "pageHeight": 297,
+  "marginTop": 15.15,
+  "marginLeft": 7.25,
+  "columns": 3,
+  "rows": 7,
+  "cellWidth": 63.5,
+  "cellHeight": 38.1,
+  "gapX": 2.5,
+  "gapY": 0
+}

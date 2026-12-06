@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.1",
+  "root": {
+    "table": "contact",
+    "columns": [
+      {
+        "name": "fullname"
+      },
+      {
+        "name": "jobtitle"
+      },
+      {
+        "name": "emailaddress1"
+      },
+      {
+        "name": "telephone1"
+      },
+      {
+        "name": "address1_city"
+      }
+    ],
+    "orderBy": [
+      {
+        "column": "lastname"
+      },
+      {
+        "column": "firstname"
+      }
+    ]
+  }
+}

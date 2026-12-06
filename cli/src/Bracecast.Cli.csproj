@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The bracecast .NET tool: export, import, validate and diff template packages.
+    Licences: System.CommandLine MIT, Newtonsoft.Json MIT (the generated contract classes need it), NJsonSchema MIT,
+    Azure.Identity MIT (service principal and interactive sign-in).
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>bracecast</AssemblyName>
+    <RootNamespace>Bracecast.Cli</RootNamespace>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>bracecast</ToolCommandName>
+    <PackageId>bracecast</PackageId>
+    <Version>1.0.0</Version>
+    <Authors>Bracecast</Authors>
+    <Description>Export, import, validate and diff Bracecast template packages, so Dataverse document templates live in Git and move through your own pipelines.</Description>
+    <PackageTags>bracecast;dataverse;dynamics;templates;alm;typst</PackageTags>
+    <RepositoryUrl>https://github.com/bracecast-io/cli</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <!-- Built from the private repo: no commit or Source Link pointing at it. -->
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+    <PackageProjectUrl>https://bracecast.io/docs/alm</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>Copyright (c) Bracecast Technologies Inc.</Copyright>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <NoWarn>$(NoWarn);CS8632</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="2.0.0" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="NJsonSchema" Version="11.6.1" />
+    <PackageReference Include="Azure.Identity" Version="1.20.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Only the contracts the CLI speaks. -->
+    <Compile Remove="Contracts\Generated\**" />
+    <Compile Include="Contracts\Generated\TemplatePackage.cs" />
+    <Compile Include="Contracts\Generated\ImportResult.cs" />
+    <!-- The one content-hash implementation, shared with the plug-ins so the two sides can't drift. -->
+    <Compile Include="..\..\dataverse\plugins\Alm\PackageHash.cs" Link="Packages\PackageHash.cs" />
+    <!-- The contracts validate reads, straight from contracts/. -->
+    <EmbeddedResource Include="..\..\contracts\template-package.schema.json" LogicalName="schemas/template-package.schema.json" />
+    <EmbeddedResource Include="..\..\contracts\layout.schema.json" LogicalName="schemas/layout.schema.json" />
+    <EmbeddedResource Include="..\..\contracts\query-definition.schema.json" LogicalName="schemas/query-definition.schema.json" />
+    <EmbeddedResource Include="..\..\contracts\label-stock.schema.json" LogicalName="schemas/label-stock.schema.json" />
+    <EmbeddedResource Include="..\..\contracts\gallery-package.schema.json" LogicalName="schemas/gallery-package.schema.json" />
+    <EmbeddedResource Include="..\..\contracts\support-bundle.schema.json" LogicalName="schemas/support-bundle.schema.json" />
+    <EmbeddedResource Include="..\..\contracts\versions.json" LogicalName="versions.json" />
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+    <InternalsVisibleTo Include="Bracecast.Cli.Tests" />
+  </ItemGroup>
+</Project>

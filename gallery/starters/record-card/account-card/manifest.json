@@ -1,0 +1,37 @@
+{
+  "binding": {
+    "mode": "bound",
+    "table": "account"
+  },
+  "category": "record-card",
+  "description": "A card beside the account: its key facts, primary contact and owner, open tasks and contacts, each linked to its record. Shown in the Bracecast card control on the account form or in a side pane.",
+  "key": "account-card",
+  "name": "Account card",
+  "outputType": "card",
+  "schemaVersion": "1.5",
+  "starterVersion": 1,
+  "versions": [
+    {
+      "batchLayout": "perRecord",
+      "body": "body.liquid",
+      "engine": {
+        "brc": "1.2.0",
+        "typst": "0.15.1"
+      },
+      "layout": "layout.json",
+      "locale": {
+        "kind": "fixed",
+        "value": "en-US"
+      },
+      "query": "query.json",
+      "sampleData": "sample-data.json",
+      "schema": "schema.json",
+      "status": "draft",
+      "timeZone": {
+        "kind": "fixed",
+        "value": "America/Toronto"
+      },
+      "version": 1
+    }
+  ]
+}

@@ -1,0 +1,414 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://bracecast.io/schemas/template-package/1.6.json",
+  "title": "TemplatePackage",
+  "description": "manifest.json of an on-disk template package, used by export/import, the CLI and the gallery. Bodies, queries, schemas and sample data live in sibling files named here.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "key",
+    "name",
+    "outputType",
+    "binding",
+    "versions"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^1\\.\\d+$",
+      "description": "Contract version, major.minor. See versions.json."
+    },
+    "key": {
+      "$ref": "#/$defs/key",
+      "description": "Template key. Import matches templates by key, never by GUID."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "Display name."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "What the template is for."
+    },
+    "outputType": {
+      "type": "string",
+      "enum": [
+        "pdf",
+        "email",
+        "text",
+        "card"
+      ],
+      "description": "Output produced: PDF (Typst), email (Liquid + MJML), text (Liquid) or card (Liquid + MJML, shown beside a record; bound with record scope; added in 1.5)."
+    },
+    "textFormat": {
+      "type": "string",
+      "enum": [
+        "markdown",
+        "plain"
+      ],
+      "description": "For text templates: Markdown or plain text."
+    },
+    "binding": {
+      "$ref": "#/$defs/binding",
+      "description": "Whether data comes from a Dataverse table or from the caller."
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "template",
+        "snippet",
+        "layout"
+      ],
+      "default": "template",
+      "description": "What the template is: an email of its own (template, also when absent), a snippet other email templates place with {% render 'key' %}, or a layout an email's content goes into (its version's frame). A snippet or layout is an unbound email; importers refuse another role than the existing template's. Added in 1.6."
+    },
+    "starterKey": {
+      "$ref": "#/$defs/key",
+      "description": "The gallery starter this template was made from, with starterVersion as the starter's version at the time. Set by export when the template records one; a starter's own manifest never sets it. Added in 1.4."
+    },
+    "starterVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "The starter's version. Set on gallery starters, where it is raised when a starter changes so templates made from an older version can show a newer-starter notice, and on exported templates made from one (with starterKey)."
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "invoice",
+        "quote",
+        "work-order",
+        "statement",
+        "mailing-labels",
+        "notification-email",
+        "prompt-context",
+        "record-card"
+      ],
+      "description": "Gallery category. Only set for gallery starters."
+    },
+    "versions": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Template Versions in the package, oldest first.",
+      "items": {
+        "$ref": "#/$defs/templateVersion"
+      }
+    },
+    "components": {
+      "type": "array",
+      "description": "Reusable partials the template uses.",
+      "items": {
+        "$ref": "#/$defs/component"
+      }
+    },
+    "assets": {
+      "type": "array",
+      "description": "Fonts and images the template uses.",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    }
+  },
+  "$defs": {
+    "key": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,99}$",
+      "description": "Lowercase key with digits and hyphens."
+    },
+    "relativePath": {
+      "type": "string",
+      "pattern": "^(?!/)(?!.*\\.\\.)[A-Za-z0-9._/-]{1,200}$",
+      "description": "File path relative to the package folder, forward slashes, no parent segments."
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Lowercase hex SHA-256."
+    },
+    "assetKey": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,99}$",
+      "description": "An image key as brc_UploadAsset accepts it: lowercase letters, digits, dots, dashes and underscores. Wider than a template key, since the body names it."
+    },
+    "binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "description": "Data binding.",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "bound",
+            "unbound"
+          ],
+          "description": "bound: data fetched from table by the query definition. unbound: the caller passes JSON."
+        },
+        "table": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,99}$",
+          "description": "Bound table logical name. Required when mode is bound."
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "record",
+            "set"
+          ],
+          "default": "record",
+          "description": "record: the template renders one record, and a selection gives separate documents or one combined PDF. set: the template renders the whole selection once as data.records. Bound templates only."
+        }
+      },
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "bound"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "table"
+        ]
+      }
+    },
+    "templateVersion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "status",
+        "body",
+        "schema",
+        "sampleData",
+        "batchLayout",
+        "locale",
+        "timeZone",
+        "engine"
+      ],
+      "description": "One Template Version. Published versions are immutable.",
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Version number."
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "published"
+          ],
+          "description": "Draft or published."
+        },
+        "effectiveFrom": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Start of the publication window (inclusive)."
+        },
+        "effectiveTo": {
+          "type": "string",
+          "format": "date-time",
+          "description": "End of the publication window (exclusive)."
+        },
+        "body": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Template body file: body.typ, body.liquid or body.md."
+        },
+        "layout": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Visual layout file (contracts/layout.schema.json) the body was generated from. PDF, email, card and Markdown text versions may carry one; importers drop it on plain text. Optional: the body is what renders, an importer may drop the layout, and it stores a kept layout as layout.schema.json requires (compact JSON within the size limit). Editors check a layout when they open the version, as layout.schema.json describes. Added in 1.2."
+        },
+        "subject": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Email subject Liquid file. Email templates only."
+        },
+        "query": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Query definition file. Bound templates only."
+        },
+        "schema": {
+          "$ref": "#/$defs/relativePath",
+          "description": "JSON Schema of the data the template expects."
+        },
+        "sampleData": {
+          "$ref": "#/$defs/relativePath",
+          "description": "Sample data used for previews and the playground."
+        },
+        "batchLayout": {
+          "type": "string",
+          "enum": [
+            "perRecord",
+            "labelSheet",
+            "continuous"
+          ],
+          "description": "How multi-record renders are laid out."
+        },
+        "labelStock": {
+          "$ref": "#/$defs/key",
+          "description": "Label Stock key. Required for labelSheet."
+        },
+        "locale": {
+          "$ref": "#/$defs/valueSource",
+          "description": "Where the formatting locale comes from."
+        },
+        "timeZone": {
+          "$ref": "#/$defs/valueSource",
+          "description": "Where the formatting time zone comes from."
+        },
+        "engine": {
+          "$ref": "#/$defs/engine",
+          "description": "Pinned engine versions."
+        },
+        "aiAssisted": {
+          "type": "boolean",
+          "default": false,
+          "description": "Set when the AI composer contributed changes to this version."
+        },
+        "frame": {
+          "$ref": "#/$defs/key",
+          "description": "Email: the key of the layout template (role layout) this version's content goes into. Importers look it up by key in the environment. Added in 1.6."
+        },
+        "uses": {
+          "type": "array",
+          "maxItems": 100,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/key"
+          },
+          "description": "Email: the keys of the snippets the body renders ({% render 'key' %}) and of its frame, sorted. Importers refuse the version when one isn't in the environment, so packages go in snippets first, then layouts, then templates. Added in 1.6."
+        },
+        "contentHash": {
+          "$ref": "#/$defs/sha256",
+          "description": "SHA-256 of the version's authored content, so an importer can tell an unchanged version from a changed one. Computed over, in this order: for each of body, subject, layout, query, sampleData and, for unbound templates only, schema (a bound template's schema is regenerated from its query, so it isn't authored), the property name, a newline, the file's text with a leading byte order mark (U+FEFF) removed and LF line endings (CRLF, then any remaining lone CR, become LF), encoded as UTF-8 (layout, query, sampleData and schema as canonical JSON, so formatting never changes the hash: no whitespace between tokens; object keys sorted by UTF-16 code unit at every level, the last of duplicate keys kept; strings escaping only the quote, the backslash and U+0000 to U+001F (as the short escapes for backspace, form feed, newline, carriage return and tab, else a lowercase u00xx escape), everything else as UTF-8, a lone surrogate written as U+FFFD; numbers, true, false and null exactly as written, never reparsed (10.00 stays 10.00); text that is not strict RFC 8259 JSON (comments, single quotes, NaN, trailing commas), or nests arrays and objects more than 256 deep, hashed as it is. dataverse/plugins/Alm/PackageHash.cs is the reference implementation, compiled by both the plug-ins and the CLI), then a NUL (an absent file contributes its name, a newline and the NUL); then batchLayout, labelStock (empty when none), locale and timeZone as kind:value (the kind alone for caller), engine.typst and engine.brc, each followed by a newline; then, only when frame is set (1.6), frame: and its key followed by a newline, so a version without one hashes as before. Writers set it; readers recompute it from the files and refuse a mismatch. Added in 1.4."
+        }
+      },
+      "if": {
+        "properties": {
+          "batchLayout": {
+            "const": "labelSheet"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "labelStock"
+        ]
+      }
+    },
+    "valueSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind"
+      ],
+      "description": "A fixed value, a field path in the data, or the calling user's setting.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "field",
+            "caller"
+          ],
+          "description": "Source kind."
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "fixed: the locale (fr-CA) or IANA zone (America/Toronto). field: dotted path in the data. caller: unused."
+        }
+      }
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "typst",
+        "brc"
+      ],
+      "description": "Engine versions pinned per Template Version.",
+      "properties": {
+        "typst": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "Typst version."
+        },
+        "brc": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "brc library version."
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "type",
+        "file"
+      ],
+      "description": "A reusable partial.",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/key",
+          "description": "Component key."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "typst",
+            "liquid",
+            "mjml"
+          ],
+          "description": "Body language."
+        },
+        "file": {
+          "$ref": "#/$defs/relativePath",
+          "description": "File under components/."
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "file",
+        "contentType"
+      ],
+      "description": "A font or image.",
+      "properties": {
+        "key": {
+          "$ref": "#/$defs/assetKey",
+          "description": "Asset key templates refer to. Since 1.4 it may hold dots and underscores, as brc_UploadAsset allows."
+        },
+        "file": {
+          "$ref": "#/$defs/relativePath",
+          "description": "File under assets/."
+        },
+        "contentType": {
+          "type": "string",
+          "enum": [
+            "image/png",
+            "image/jpeg",
+            "image/svg+xml",
+            "font/ttf",
+            "font/otf"
+          ],
+          "description": "MIME type."
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "SHA-256 of the file's bytes, so a changed image shows in a diff and an importer can tell a changed shared image from an unchanged one. Added in 1.4."
+        }
+      }
+    }
+  }
+}
